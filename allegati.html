@@ -12,10 +12,10 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/it-struts1x-dec-2003/appendici.html">
+        <link rel="canonical" href="https://stahe.github.io/it-struts1x-dec-2003/allegati.html">
       
       
-        <link rel="prev" href="lavorare-con-una-fonte-di-dati.html">
+        <link rel="prev" href="sfruttamento-di-una-fonte-di-dati.html">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>10. Appendici - Introduzione a Struts 1.x attraverso esempi</title>
+        <title>10. Allegati - Introduzione a Struts 1.x attraverso esempi</title>
       
     
     
@@ -54,6 +54,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -90,7 +92,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#10-appendici" class="md-skip">
+        <a href="#10-allegati" class="md-skip">
           Skip to content
         </a>
       
@@ -126,7 +128,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              10. Appendici
+              10. Allegati
             
           </span>
         </div>
@@ -328,14 +330,14 @@
   
   
     <li class="md-nav__item">
-      <a href="lapplicazione-strutspersonne.html" class="md-nav__link">
+      <a href="lapplicazione-struts-persona.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. L'applicazione strutspersonne
+    2. L'applicazione Struts "persona"
   
 
     
@@ -517,14 +519,14 @@
   
   
     <li class="md-nav__item">
-      <a href="lavorare-con-una-fonte-di-dati.html" class="md-nav__link">
+      <a href="sfruttamento-di-una-fonte-di-dati.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. Lavorare con una fonte di dati
+    9. Sfruttamento di una fonte di dati
   
 
     
@@ -560,7 +562,7 @@
   <span class="md-ellipsis">
     
   
-    10. Appendici
+    10. Allegati
   
 
     
@@ -571,14 +573,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="appendici.html" class="md-nav__link md-nav__link--active">
+      <a href="allegati.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    10. Appendici
+    10. Allegati
   
 
     
@@ -639,25 +641,25 @@
 
 
 
-<h1 id="10-appendici">10. <span style="color: #365f91">Appendici</span></h1>
+<h1 id="10-allegati">10. <span style="color: #365f91">Allegati</span></h1>
 <h2 id="101-configurazione-di-tomcat-5">10.1. <span style="color: #4f81bd">Configurazione di Tomcat 5</span></h2>
-<p>Gli esempi precedenti utilizzavano il server web Tomcat 4.x. Se si utilizza Tomcat 5.x, la configurazione dell&#x27;applicazione <strong>strutspersonne</strong> sarà leggermente diversa:</p>
+<p>Gli esempi precedenti utilizzavano il server web Tomcat 4.x. Se si utilizza Tomcat 5.x, la configurazione dell’applicazione <strong>strutspersonne</strong> sarà leggermente diversa:</p>
 <ul>
-  <li>Innanzitutto, il contesto non viene creato nel file<b> &lt;tomcat5&gt;/conf/server.xml</b>. Viene creato in un file<b> strutspersonne.xml </b>situato nella cartella<b> &lt;tomcat5&gt;/conf/Catalina/localhost</b>:
+  <li>innanzitutto, la creazione del contesto non avviene nel file <b>&lt;tomcat5&gt;/conf/server.xml</b>, ma in un file <b>strutspersonne.xml </b>situato nella cartella <b>&lt;tomcat5&gt;/conf/Catalina/localhost</b>:
   </li>
 </ul>
 
-<p><img src="images/100000000000017000000100C0361CD4.png" width="368" height="256" style="width:9.735cm;height:6.772cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017000000100C0361CD4.png" /></p>
+<p><img src="images/100000000000017000000100C0361CD4.png" width="368" height="256" style="width:9.735cm;height:6.773cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017000000100C0361CD4.png" /></p>
 <ul>
-  <li>Il contenuto del file<b> strutspersonne.xml </b>(è probabile che il suo nome possa essere qualsiasi cosa) è il seguente:
+  <li>il contenuto del file <b>strutspersonne.xml </b>(è probabile che in realtà il suo nome possa essere qualsiasi) è il seguente:
   </li>
 </ul>
 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">&lt;Context</span><span class="w"> </span><span class="na">docBase=</span><span class="s">&quot;D:\data\web\struts\personne&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/strutspersonne&quot;</span><span class="nt">&gt;</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">&lt;/Context&gt;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>&lt;Context docBase=&quot;D:\data\web\struts\personne&quot; path=&quot;/strutspersonne&quot;&gt;
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>&lt;/Context&gt;
 </code></pre></div>
 <ul>
-<li>I file .jar di Struts si trovano in  <strong>&lt;tomcat5&gt;/shared/lib</strong>:</li>
+<li>i file .jar di Struts si trovano in  <strong>&lt;tomcat5&gt;/shared/lib</strong>:</li>
 </ul>
 <p><img src="images/100000000000015D000000E70E200FE6.png" width="349" height="231" style="width:9.232cm;height:6.112cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000015D000000E70E200FE6.png" /></p>
 

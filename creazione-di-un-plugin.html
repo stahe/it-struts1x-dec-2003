@@ -18,7 +18,7 @@
         <link rel="prev" href="-applicazione-quiest.html">
       
       
-        <link rel="next" href="lavorare-con-una-fonte-di-dati.html">
+        <link rel="next" href="sfruttamento-di-una-fonte-di-dati.html">
       
       
         
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -330,14 +332,14 @@
   
   
     <li class="md-nav__item">
-      <a href="lapplicazione-strutspersonne.html" class="md-nav__link">
+      <a href="lapplicazione-struts-persona.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. L'applicazione strutspersonne
+    2. L'applicazione Struts "persona"
   
 
     
@@ -574,10 +576,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#83-il-codice-per-la-vista-infosjsp" class="md-nav__link">
+  <a href="#83-il-codice-della-vista-infosjsp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.3. Il codice per la vista infos.jsp
+        8.3. Il codice della vista infos.jsp
       
     </span>
   </a>
@@ -596,10 +598,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#85-test" class="md-nav__link">
+  <a href="#85-i-test" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.5. Test
+        8.5. I test
       
     </span>
   </a>
@@ -632,14 +634,14 @@
   
   
     <li class="md-nav__item">
-      <a href="lavorare-con-una-fonte-di-dati.html" class="md-nav__link">
+      <a href="sfruttamento-di-una-fonte-di-dati.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. Lavorare con una fonte di dati
+    9. Sfruttamento di una fonte di dati
   
 
     
@@ -659,14 +661,14 @@
   
   
     <li class="md-nav__item">
-      <a href="appendici.html" class="md-nav__link">
+      <a href="allegati.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    10. Appendici
+    10. Allegati
   
 
     
@@ -697,18 +699,18 @@
 
 
 <h1 id="8-creazione-di-un-plugin">8. <span style="color: #365f91">Creazione di un plugin</span></h1>
-<p>È possibile creare applicazioni chiamate <strong>plugin</strong> che vengono caricate all&#x27;avvio di un&#x27;applicazione Struts e scaricate al suo arresto. Ciò consente tipicamente l&#x27;inizializzazione all&#x27;avvio dell&#x27;applicazione e il rilascio delle risorse al suo arresto. Queste operazioni possono essere eseguite anche estendendo la classe <strong>ActionServlet</strong> del controller, come è stato fatto nell&#x27;applicazione precedente. Il plugin è un&#x27;alternativa a questa soluzione. Un plugin può essere un&#x27;applicazione più complessa di una semplice inizializzazione dell&#x27;ambiente. Ne abbiamo visto un esempio nella lezione in cui sono state introdotte le regole di validazione dichiarativa. Un plugin viene dichiarato nel file di configurazione di Struts. Il <strong>ValidatorPlugIn</strong> è stato dichiarato nel file <strong>struts-config.xml</strong> dell&#x27;applicazione che lo utilizzava come segue:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">    </span><span class="nt">&lt;plug-in</span><span class="w"> </span><span class="na">className=</span><span class="s">&quot;org.apache.struts.validator.ValidatorPlugIn&quot;</span><span class="nt">&gt;</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">        </span><span class="nt">&lt;set-property</span><span class="w"> </span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">        </span><span class="na">property=</span><span class="s">&quot;pathnames&quot;</span><span class="w"> </span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">      </span><span class="na">value=</span><span class="s">&quot;/WEB-INF/validator-rules.xml,/WEB-INF/validation.xml&quot;</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">/&gt;</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="nt">&lt;/plug-in&gt;</span>
+<p>È possibile creare applicazioni denominate <strong>plugin</strong> che vengono caricate all’avvio di un’applicazione Struts e scaricate al momento della sua chiusura. Ciò consente tipicamente di eseguire operazioni di inizializzazione all’avvio dell’applicazione e di liberare le risorse al momento della sua chiusura. Queste operazioni possono essere eseguite anche derivando la classe <strong>ActionServlet</strong> dal controller, come è stato fatto nell’applicazione precedente. Il plugin rappresenta un’alternativa a questa soluzione. Il plugin può essere un’applicazione più complessa di una semplice inizializzazione dell’ambiente. Ne abbiamo visto un esempio nella lezione in cui sono stati introdotti i concetti delle regole di validazione dichiarative. Un plugin viene dichiarato nel file di configurazione di Struts. Il plugin <strong>ValidatorPlugIn</strong> era così dichiarato nel file <strong>struts-config.xml</strong> dell’applicazione che lo utilizzava:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>    &lt;plug-in className=&quot;org.apache.struts.validator.ValidatorPlugIn&quot;&gt;
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        &lt;set-property 
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        property=&quot;pathnames&quot; 
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>      value=&quot;/WEB-INF/validator-rules.xml,/WEB-INF/validation.xml&quot;
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    /&gt;
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    &lt;/plug-in&gt;
 </code></pre></div>
-<p>Descriveremo ora un&#x27;applicazione Struts che utilizza un plugin.</p>
+<p>Descriviamo ora un&#x27;applicazione Struts che utilizza un plugin.</p>
 <h2 id="81-configurazione-dellapplicazione-struts-plugin1">8.1. <span style="color: #4f81bd">Configurazione dell&#x27;applicazione Struts /plugin1</span></h2>
-<p>Proponiamo di realizzare l&#x27;applicazione Struts <strong>/plugin1</strong> configurata come segue:</p>
-<p><mark style="background-color: #fff5ce">web.</mark><mark style="background-color: #c0c0c0">xml</mark></p>
+<p>Ci proponiamo di realizzare l&#x27;applicazione Struts <strong>/plugin1</strong> configurata come segue:</p>
+<p><mark style="background-color: #fff5ce">web.xml</mark></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot;?&gt;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="cp">&lt;!DOCTYPE web-app</span>
@@ -741,7 +743,7 @@
 <a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>
 <a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="nt">&lt;/web-app&gt;</span>
 </code></pre></div>
-<p>Non ci soffermeremo su questo file, poiché è standard.</p>
+<p>Non ci soffermeremo su questo file, che è standard.</p>
 <p><mark style="background-color: #fff5ce">struts-config.xml</mark></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot; ?&gt;</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
@@ -758,18 +760,18 @@
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nt">&lt;/struts-config&gt;</span>
 </code></pre></div>
-<p>Abbiamo aggiunto una sola sezione, quella relativa al plugin. Gli attributi del tag <strong>&lt;plug-in&gt;</strong> qui utilizzato sono i seguenti:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<p>Abbiamo inserito solo una sezione, quella relativa al plugin. Gli attributi del tag <strong>&lt;plug-in&gt;</strong> utilizzati in questo caso sono i seguenti:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>className
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">nome della classe del plugin</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">nome della classe del plugin</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>&lt;set-property&gt;
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">consente di inizializzare il plugin con coppie (chiave, valore)</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">consente di inizializzare il plugin con coppie (chiave, valore)</div></td></tr></table>
 
-<p>Lo scopo di questa applicazione è dimostrare come il plugin possa recuperare i propri parametri di inizializzazione e renderli disponibili ad altri oggetti che condividono lo stesso contesto applicativo. Useremo una semplice vista JSP per visualizzare i valori di inizializzazione del plugin, il che spiega perché non vi sia alcuna azione nel file di configurazione.</p>
+<p>Lo scopo di questa applicazione è mostrare come il plugin possa recuperare i propri parametri di inizializzazione e renderli disponibili agli altri oggetti che condividono lo stesso contesto applicativo. Utilizzeremo una semplice vista JSP per visualizzare i valori di inizializzazione del plugin, il che spiega perché non vi sia alcuna azione nel file di configurazione.</p>
 <h2 id="82-la-classe-java-del-plugin">8.2. <span style="color: #4f81bd">La classe Java del plugin</span></h2>
-<p>Una classe Java che funge da plugin per un&#x27;applicazione Struts deve implementare l&#x27;interfaccia <strong>org.apache.struts.action.PlugIn</strong>. Questa implementazione comporta la scrittura di due metodi:</p>
+<p>Una classe Java che funge da plugin per un&#x27;applicazione Struts deve implementare l&#x27;interfaccia <strong>org.apache.struts.action.PlugIn</strong>. Tale implementazione consiste nello scrivere due metodi:</p>
 <ul>
   <li>public void init(ActionServlet servlet, ModuleConfig conf)
   </li>
@@ -777,7 +779,7 @@
   </li>
 </ul>
 
-<p>Quando l&#x27;applicazione Struts viene caricata, il suo controller istanzierà tutti i plugin dichiarati nel file <em>struts-config.xml</em>. Eseguirà quindi il metodo <strong>init</strong> per ciascuno di essi. È all&#x27;interno di questo metodo che il plugin esegue la sua inizializzazione. Qui, ci limiteremo a leggere i parametri di inizializzazione del plugin e a inserirli nel contesto dell&#x27;applicazione in modo che siano disponibili per tutti gli altri oggetti dell&#x27;applicazione. Quando l&#x27;applicazione viene scaricata, il controller eseguirà il metodo <strong>destroy</strong> per ciascuno dei plugin caricati. Questo è il momento di liberare le risorse che non sono più necessarie. Qui, non avremo nulla da fare.</p>
+<p>Quando l&#x27;applicazione Struts verrà caricata, il suo controller istanzierà tutti i plugin dichiarati nel file <em>struts-config.xml</em>. Successivamente, eseguirà il metodo <strong>init</strong> di ciascuno di essi. È all&#x27;interno di questo metodo che il plugin esegue le proprie inizializzazioni. In questo caso, ci limiteremo a leggere i parametri di inizializzazione del plugin e a inserirli nel contesto dell’applicazione, in modo che siano disponibili per tutti gli altri oggetti della stessa. Quando l’applicazione verrà scaricata, il controller eseguirà il metodo <strong>destroy</strong> di ciascuno dei plugin caricati. È il momento di liberare le risorse che non sono più necessarie. In questo caso, non dovremo fare nulla.</p>
 <p>Il codice della classe è il seguente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">istia.st.struts.plugins</span><span class="p">;</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
@@ -789,61 +791,61 @@
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MyPlugin</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">PlugIn</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="c1">// method called when application context is deleted</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="c1">// metodo chiamato al momento della rimozione del contesto dell&#39;applicazione</span>
 <a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">destroy</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">     </span><span class="c1">// method called on initial creation of application context</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">     </span><span class="c1">// metodo chiamato durante la creazione iniziale del contesto dell&#39;applicazione</span>
 <a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span><span class="n">ActionServlet</span><span class="w"> </span><span class="n">servlet</span><span class="p">,</span><span class="w"> </span><span class="n">ModuleConfig</span><span class="w"> </span><span class="n">conf</span><span class="p">)</span>
 <a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">        </span><span class="kd">throws</span><span class="w"> </span><span class="n">ServletException</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">         </span><span class="c1">// class name of this object</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">         </span><span class="c1">// nome della classe di questo oggetto</span>
 <a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">className</span><span class="o">=</span><span class="k">this</span><span class="p">.</span><span class="na">getClass</span><span class="p">().</span><span class="na">getName</span><span class="p">();</span>
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">        </span><span class="c1">// plug-in list</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">        </span><span class="c1">// elenco dei plugin</span>
 <a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">        </span><span class="n">PlugInConfig</span><span class="o">[]</span><span class="w"> </span><span class="n">pluginConfigs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conf</span><span class="p">.</span><span class="na">findPlugInConfigs</span><span class="p">();</span>
-<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">         </span><span class="c1">// explore plugins to find the right one</span>
-<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">         </span><span class="c1">// which is named after this class</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">         </span><span class="c1">// ricerca tra i plugin per individuare quello</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">         </span><span class="c1">// che porta il nome di questa classe</span>
 <a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">trouvé</span><span class="o">=</span><span class="kc">false</span><span class="p">;</span>
 <a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="n">trouvé</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">pluginConfigs</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="w">            </span><span class="c1">// plugin name</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="w">            </span><span class="c1">// nome del plugin</span>
 <a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">pluginClassName</span><span class="o">=</span><span class="n">pluginConfigs</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">getClassName</span><span class="p">();</span>
-<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="w">             </span><span class="c1">// if it&#39;s not the right plugin, continue</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="w">             </span><span class="c1">// se non è il plugin corretto, si prosegue</span>
 <a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="w">            </span><span class="k">if</span><span class="p">(</span><span class="o">!</span><span class="w"> </span><span class="n">pluginClassName</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">className</span><span class="p">))</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
-<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="w">            </span><span class="c1">// it&#39;s the right one - you memorize its properties in context</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="w">            </span><span class="c1">// è quello giusto: si memorizzano le sue proprietà nel contesto</span>
 <a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a><span class="w">            </span><span class="n">servlet</span><span class="p">.</span><span class="na">getServletContext</span><span class="p">().</span><span class="na">setAttribute</span><span class="p">(</span><span class="s">&quot;initialisations&quot;</span><span class="p">,</span><span class="n">pluginConfigs</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">getProperties</span><span class="p">());</span>
 <a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a><span class="w">            </span><span class="n">trouvé</span><span class="o">=</span><span class="kc">true</span><span class="p">;</span>
 <a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a><span class="w">        </span><span class="p">}</span><span class="c1">//for i</span>
 <a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="c1">//init</span>
-<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a><span class="p">}</span><span class="w"> </span><span class="c1">//class</span>
+<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a><span class="p">}</span><span class="w"> </span><span class="c1">//classe</span>
 </code></pre></div>
-<p>Si prega di tenere presente quanto segue:</p>
+<p>Da notare i seguenti punti:</p>
 <ul>
-  <li>Il metodo <b>init </b>accetta un parametro denominato <b>conf </b>(di tipo <b>ModuleConfig) </b>che fornisce l&#x27;accesso al contenuto del file<b> struts-config.xml</b>. 
+  <li>il metodo <b>init </b>riceve un parametro denominato qui <b>conf </b>di tipo <b>ModuleConfig </b>che consente di accedere al contenuto del file <b>struts-config.xml</b>. 
   </li>
-  <li>Il metodo<b> [ModuleConfig].findPlugInConfigs() </b>recupera tutte le sezioni<b> &lt;plug-in&gt; </b>dal file di configurazione Struts sotto forma di un array di oggetti <b>PlugInConfig</b>.
+  <li>il metodo <b>[ModuleConfig].findPlugInConfigs() </b>consente di recuperare tutte le sezioni <b>&lt;plug-in&gt; </b>del file di configurazione di Struts sotto forma di un array di oggetti <b>PlugInConfig</b>.
   </li>
-  <li>La classe <b>PluginConfig </b>rappresenta una sezione<b> &lt;plug-in&gt; </b>del file di configurazione. Il metodo<b> [PlugInConfig].getProperties </b>consente di accedere agli elementi<b> &lt;set-property&gt; </b>della sezione sotto forma di un dizionario<b> java.util.Map</b>.
+  <li>La classe <b>PluginConfig </b>rappresenta una sezione <b>&lt;plug-in&gt; </b>del file di configurazione. Il metodo <b>[PlugInConfig].getProperties </b>ci permette di accedere agli elementi <b>&lt;set-property&gt; </b>della sezione sotto forma di un dizionario <b>java.util.Map</b>.
   </li>
-  <li>Il dizionario delle proprietà del plugin è collocato nel contesto dell&#x27;applicazione.
+  <li>Il dizionario delle proprietà del plugin viene inserito nel contesto dell&#x27;applicazione.
   </li>
-  <li>Poiché potrebbero esserci più plugin, dobbiamo trovare quello che ci interessa. È quello con lo stesso nome della classe in esecuzione.
+  <li>Poiché possono esserci più plugin, dobbiamo individuare quello che ci interessa. Si tratta di quello che porta lo stesso nome della classe in esecuzione.
   </li>
 </ul>
 
-<p>Qui abbiamo scelto di inserire l&#x27;intero dizionario nel contesto. Avremmo potuto scegliere di utilizzarlo. Il seguente frammento di codice illustra un modo per farlo:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="w">            </span><span class="n">Map</span><span class="w"> </span><span class="n">initialisations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pluginConfigs</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">getProperties</span><span class="p">();</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">             </span><span class="c1">// iterate over dictionary entries</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">            </span><span class="n">Iterator</span><span class="w"> </span><span class="n">entrées</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">initialisations</span><span class="p">.</span><span class="na">entrySet</span><span class="p">().</span><span class="na">iterator</span><span class="p">();</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">entrées</span><span class="p">.</span><span class="na">hasNext</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">                 </span><span class="c1">// retrieve current input (key,value)</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">                </span><span class="n">Map</span><span class="p">.</span><span class="na">Entry</span><span class="w"> </span><span class="n">entrée</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">Entry</span><span class="p">)</span><span class="w"> </span><span class="n">entrées</span><span class="p">.</span><span class="na">next</span><span class="p">();</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">clé</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="p">)</span><span class="w"> </span><span class="n">entrée</span><span class="p">.</span><span class="na">getKey</span><span class="p">();</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">valeur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="p">)</span><span class="w"> </span><span class="n">entrée</span><span class="p">.</span><span class="na">getValue</span><span class="p">();</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">                </span><span class="c1">// exploit (key,value)</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">                </span><span class="c1">//...</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">            </span><span class="p">}</span>
+<p>In questo caso abbiamo preferito inserire l’intero dizionario nel contesto. Avremmo potuto scegliere di utilizzarlo. La seguente sequenza di codice illustra un modo per farlo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>            Map initialisations = pluginConfigs[i].getProperties();
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>             // iterare sulle voci del dizionario
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>            Iterator entrées = initialisations.entrySet().iterator();
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>            while (entrées.hasNext()) {
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>                 // recuperare la voce (chiave, valore) corrente
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>                Map.Entry entrée = (Map.Entry) entrées.next();
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>                String clé = (String) entrée.getKey();
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>                String valeur = (String) entrée.getValue();
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>                // elaborare (chiave, valore)
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>                //...
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>            }
 </code></pre></div>
-<h2 id="83-il-codice-per-la-vista-infosjsp">8.3. <span style="color: #4f81bd">Il codice per la vista infos.jsp</span></h2>
-<p>La vista <strong>infos.jsp</strong> è responsabile della visualizzazione dei contenuti del dizionario delle proprietà del plugin, che è stato inserito nel contesto dell&#x27;applicazione. Poiché la vista <strong>infos.jsp</strong> fa parte di questo contesto, ha accesso ad esso. Il suo codice è il seguente:</p>
+<h2 id="83-il-codice-della-vista-infosjsp">8.3. <span style="color: #4f81bd">Il codice della vista infos.jsp</span></h2>
+<p>La vista <strong>infos.jsp</strong> ha il compito di visualizzare il contenuto del dizionario delle proprietà del plugin che è stato inserito nel contesto dell&#x27;applicazione. Poiché la vista <strong>infos.jsp</strong> fa parte di questo contesto, può accedervi. Il suo codice è il seguente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-bean.tld&quot; prefix=&quot;bean&quot; %&gt;
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-logic.tld&quot; prefix=&quot;logic&quot; %&gt;
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
@@ -869,26 +871,26 @@
 </code></pre></div>
 <p>Note:</p>
 <ul>
-  <li>Utilizziamo le librerie di tag <b>struts-logic </b>e <b>struts-bean</b>
+  <li>utilizziamo le librerie di tag <b>struts-logic </b>e <b>struts-bean</b>
   </li>
-  <li>Il tag<b> &lt;logic:iterate&gt; </b>ci permette di visualizzare il dizionario <b>delle inizializzazioni </b>che è stato inserito nel contesto dal metodo <b>init</b> del plugin. L&#x27;attributo <b>name </b>specifica l&#x27;oggetto su cui eseguire l&#x27;iterazione. Dovrebbe trattarsi di qualcosa come una collezione, un iteratore, ecc. L&#x27;oggetto viene cercato in tutti gli ambiti (pagina, richiesta, sessione, contesto). In questo caso, verrà trovato nell&#x27;ambito <b>del contesto</b>. Il parametro <b>id </b>viene utilizzato per denominare l&#x27;elemento corrente della collezione man mano che l&#x27;iterazione procede. Qui, all&#x27;interno del corpo del tag<b> &lt;logic:iterate&gt;</b>, <b>element </b>rappresenterà l&#x27;elemento corrente di un dizionario. Questo è rappresentato da un oggetto<b> java.util.Map.Entry</b>, che è essenzialmente una coppia (chiave, valore) del dizionario.
+  <li>il tag <b>&lt;logic:iterate&gt; </b>ci permette di visualizzare il dizionario <b>delle inizializzazioni </b>che è stato inserito nel contesto dal metodo <b>init </b>del plugin. L&#x27;attributo <b>name </b>indica l&#x27;oggetto su cui eseguire l&#x27;iterazione. Deve trattarsi di qualcosa che assomigli a una collezione, un iteratore, ... L&#x27;oggetto viene cercato in tutti gli ambiti (pagina, richiesta, sessione, contesto). In questo caso verrà trovato nell’ambito <b>context</b>. Il parametro <b>id </b>serve ad assegnare un nome all’elemento corrente della collezione man mano che si procede con le iterazioni. Qui, nel corpo del tag <b>&lt;logic:iterate&gt;</b>, <b>element </b>rappresenterà l’elemento corrente di un dizionario. Quest’ultimo è rappresentato da un oggetto <b>java.util.Map.Entry </b>che è, in sostanza, una coppia (chiave, valore) del dizionario.
   </li>
-  <li>Nel corpo del tag<b> &lt;logic:iterate&gt;</b>, visualizziamo (<b>&lt;bean:write&gt;</b>) il contenuto dell&#x27;elemento corrente <b>element</b>. Questo viene trattato come un oggetto con due <b>proprietà</b>: la <b>chiave </b>e il <b>valore</b>. Entrambe queste proprietà vengono visualizzate.
+  <li>Nel corpo del tag <b>&lt;logic:iterate&gt;</b>, si visualizza (<b>&lt;bean:write&gt;</b>) il contenuto dell’elemento corrente <b>element</b>. Quest’ultimo è considerato come un oggetto con due proprietà (<b>property</b>): la chiave <b>key </b>e il valore <b>value</b>. Queste due proprietà vengono visualizzate.
   </li>
 </ul>
 
 <h2 id="84-distribuzione">8.4. <span style="color: #4f81bd">Distribuzione</span></h2>
-<p>Il contesto dell&#x27;applicazione è definito nel file di configurazione <strong>server.xml</strong> di Tomcat:</p>
+<p>Il contesto dell’applicazione è definito nel file di configurazione <strong>server.xml</strong> di Tomcat:</p>
 <p><strong>&lt;Context path=&quot;/plugin11&quot; reloadable=&quot;true&quot; docBase=&quot;E:\data\serge\web\struts\plugins\1&quot; /&gt;</strong></p>
-<p>La struttura delle directory dell&#x27;applicazione è la seguente:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001300000008FE31A6D61.png" width="304" height="143" style="display:inline-block; margin:4px;width:8.042cm;height:3.784cm;" class="odt-zoomable" data-zoom-src="images/10000000000001300000008FE31A6D61.png" /><img src="images/1000000000000160000000D371853205.png" width="352" height="211" style="display:inline-block; margin:4px;width:9.312cm;height:5.583cm;" class="odt-zoomable" data-zoom-src="images/1000000000000160000000D371853205.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000015F0000018256CF5DE2.png" width="351" height="386" style="display:inline-block; margin:4px;width:9.285cm;height:10.211cm;" class="odt-zoomable" data-zoom-src="images/100000000000015F0000018256CF5DE2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;" colspan="2"><img src="images/10000000000001DF0000006C6244F965.png" width="479" height="108" style="display:inline-block; margin:4px;width:12.672cm;height:2.858cm;" class="odt-zoomable" data-zoom-src="images/10000000000001DF0000006C6244F965.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>La struttura dell’applicazione è la seguente:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001300000008FE31A6D61.png" width="304" height="143" style="display:inline-block; margin:4px;width:8.042cm;height:3.784cm;" class="odt-zoomable" data-zoom-src="images/10000000000001300000008FE31A6D61.png" /><img src="images/1000000000000160000000D371853205.png" width="352" height="211" style="display:inline-block; margin:4px;width:9.312cm;height:5.583cm;" class="odt-zoomable" data-zoom-src="images/1000000000000160000000D371853205.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015F0000018256CF5DE2.png" width="351" height="386" style="display:inline-block; margin:4px;width:9.285cm;height:10.211cm;" class="odt-zoomable" data-zoom-src="images/100000000000015F0000018256CF5DE2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;" colspan="2"><img src="images/10000000000001DF0000006C6244F965.png" width="479" height="108" style="display:inline-block; margin:4px;width:12.672cm;height:2.858cm;" class="odt-zoomable" data-zoom-src="images/10000000000001DF0000006C6244F965.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<h2 id="85-test">8.5. <span style="color: #4f81bd">Test</span></h2>
-<p>Avviamo Tomcat e inviamo una richiesta all&#x27;URL <strong>http://localhost:8080/plugin1/infos.jsp</strong>:</p>
-<p><img src="images/10000000000001C2000000D919CB97E0.png" width="450" height="217" style="width:11.904cm;height:5.74cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001C2000000D919CB97E0.png" /></p>
-<p>Notiamo che la vista <strong>infos.jsp</strong> ha effettuato correttamente l&#x27;accesso alle informazioni memorizzate nel contesto dell&#x27;applicazione tramite il plugin.</p>
+<h2 id="85-i-test">8.5. <span style="color: #4f81bd">I test</span></h2>
+<p>Avviamo Tomcat e richiediamo l&#x27;<strong>http://localhost:8080/plugin1/infos.jsp</strong>: URL:</p>
+<p><img src="images/10000000000001C2000000D919CB97E0.png" width="450" height="217" style="width:11.904cm;height:5.741cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001C2000000D919CB97E0.png" /></p>
+<p>Constatiamo che la vista <strong>infos.jsp</strong> ha effettivamente avuto accesso alle informazioni memorizzate nel contesto dell&#x27;applicazione tramite il plugin.</p>
 <h2 id="86-conclusione">8.6. <span style="color: #4f81bd">Conclusione</span></h2>
-<p>Abbiamo dimostrato che un&#x27;applicazione Struts può essere inizializzata utilizzando un plugin. Ciò può rappresentare un&#x27;alternativa alla derivazione della classe <strong>ActionServlet</strong> per ottenere lo stesso risultato.</p>
+<p>Abbiamo dimostrato che è possibile inizializzare un&#x27;applicazione Struts utilizzando un plugin. Questa può rappresentare una soluzione alternativa a quella di derivare la classe <strong>ActionServlet</strong> per svolgere la stessa operazione.</p>
 
 
 

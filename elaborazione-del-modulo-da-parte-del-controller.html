@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://stahe.github.io/it-struts1x-dec-2003/elaborazione-del-modulo-da-parte-del-controller.html">
       
       
-        <link rel="prev" href="lapplicazione-strutspersonne.html">
+        <link rel="prev" href="lapplicazione-struts-persona.html">
       
       
         <link rel="next" href="utilizzo-di-moduli-dinamici.html">
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -330,14 +332,14 @@
   
   
     <li class="md-nav__item">
-      <a href="lapplicazione-strutspersonne.html" class="md-nav__link">
+      <a href="lapplicazione-struts-persona.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. L'applicazione strutspersonne
+    2. L'applicazione Struts "persona"
   
 
     
@@ -428,10 +430,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#32-la-nuova-classe-formbean" class="md-nav__link">
+  <a href="#32-la-nuova-classe-formulairebean" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.2. La nuova classe FormBean
+        3.2. La nuova classe FormulaireBean
       
     </span>
   </a>
@@ -439,15 +441,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#33-test-di-convalida-del-modulo" class="md-nav__link">
+  <a href="#33-i-test-di-validita-del-modulo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.3. Test di convalida del modulo
+        3.3. I test di validità del modulo
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.3. Test di convalida del modulo">
+    <nav class="md-nav" aria-label="3.3. I test di validità del modulo">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -533,10 +535,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#34-nuova-configurazione-per-lazione-main" class="md-nav__link">
+  <a href="#34-nuova-configurazione-dellazione-main" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.4. Nuova configurazione per l&#x27;azione /main
+        3.4. Nuova configurazione dell’azione /main
       
     </span>
   </a>
@@ -544,10 +546,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#35-la-classe-formaction" class="md-nav__link">
+  <a href="#35-la-classe-formulaireaction" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.5. La classe FormAction
+        3.5. La classe FormulaireAction
       
     </span>
   </a>
@@ -555,10 +557,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#36-test-di-formaction" class="md-nav__link">
+  <a href="#36-test-di-formulaireaction" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.6. Test di FormAction
+        3.6. Test di FormulaireAction
       
     </span>
   </a>
@@ -726,14 +728,14 @@
   
   
     <li class="md-nav__item">
-      <a href="lavorare-con-una-fonte-di-dati.html" class="md-nav__link">
+      <a href="sfruttamento-di-una-fonte-di-dati.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. Lavorare con una fonte di dati
+    9. Sfruttamento di una fonte di dati
   
 
     
@@ -753,14 +755,14 @@
   
   
     <li class="md-nav__item">
-      <a href="appendici.html" class="md-nav__link">
+      <a href="allegati.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    10. Appendici
+    10. Allegati
   
 
     
@@ -791,9 +793,9 @@
 
 
 <h1 id="3-elaborazione-del-modulo-da-parte-del-controller">3. <span style="color: #365f91">Elaborazione del modulo da parte del controller</span></h1>
-<p>Ci concentreremo ora su come il controller elabora i valori del modulo quando l&#x27;utente fa clic sul pulsante [Invia] nel modulo.</p>
+<p>Ci concentriamo ora sull’elaborazione dei valori del modulo da parte del controller quando l’utente preme il pulsante [Envoyer] del modulo.</p>
 <h2 id="31-il-file-struts-configxml">3.1. <span style="color: #4f81bd">Il file struts-config.xml</span></h2>
-<p>Il nuovo file di configurazione <strong>struts-config.xml</strong> per il controller Struts ha questo aspetto:</p>
+<p>Il nuovo file di configurazione <strong>struts-config.xml</strong> del controller Struts diventa il seguente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot; ?&gt;</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">&lt;!DOCTYPE struts-config PUBLIC</span>
@@ -840,43 +842,43 @@
 </code></pre></div>
 <p>Abbiamo evidenziato le modifiche:</p>
 <ul>
-  <li>appare una sezione<b> &lt;form-beans&gt;</b>. Viene utilizzata per definire le classi associate a ciascuno dei moduli dell&#x27;applicazione. Il numero di tag<b> &lt;form-bean&gt; </b>deve corrispondere al numero di moduli presenti nell&#x27;applicazione. In questo caso, abbiamo un solo modulo, quindi c&#x27;è una sola sezione<b> &lt;form-bean&gt;</b>. Per ogni modulo, dobbiamo definire:
+  <li>viene inserita una sezione <b>&lt;form-beans&gt;</b>. Serve a definire le classi associate a ciascuno dei moduli dell&#x27;applicazione. Il numero di tag <b>&lt;form-bean&gt; </b>deve corrispondere al numero di moduli presenti nell&#x27;applicazione. In questo caso, abbiamo un solo modulo, quindi una sola sezione <b>&lt;form-bean&gt;</b>. Per ogni modulo, dobbiamo definire:
     <ul>
       <li>il suo nome (attributo <b>name</b>)
       </li>
-      <li>il nome della classe derivata da <b>ActionForm </b>responsabile della memorizzazione dei valori del modulo (attributo <b>type</b>)
+      <li>il nome della classe derivata da <b>ActionForm </b>incaricata di memorizzare i valori del modulo (attributo <b>type</b>)
       </li>
     </ul>
   </li>
 </ul>
 
-<p>Questi due attributi non possono essere arbitrari. Devono corrispondere a quelli utilizzati nel tag <strong>&lt;html:form&gt;</strong> nel codice HTML del modulo. Ricordiamo il codice per il modulo (name, age):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>      <span class="p">&lt;</span><span class="nt">html:form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;/main&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;frmPersonne&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;istia.st.struts.personne.FormulaireBean&quot;</span><span class="p">&gt;</span>
+<p>Questi due attributi non possono essere arbitrari. Devono essere identici a quelli utilizzati nel tag <strong>&lt;html:form&gt;</strong> del codice HTML del modulo. Ricordiamo il codice per il modulo (nome, età):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>      &lt;html:form action=&quot;/main&quot; name=&quot;frmPersonne&quot; type=&quot;istia.st.struts.personne.FormulaireBean&quot;&gt;
 </code></pre></div>
-<p>Il modulo deve essere dichiarato allo stesso modo nel file <strong>struts-config</strong>.<strong>html</strong>. Ecco come si procede:</p>
+<p>Il modulo deve essere dichiarato allo stesso modo nel file <strong>struts-config.html</strong>. Ecco come si procede:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>        <span class="p">&lt;</span><span class="nt">form-bean</span> 
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>            <span class="na">name</span><span class="o">=</span><span class="s">&quot;frmPersonne&quot;</span> 
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>            <span class="na">type</span><span class="o">=</span><span class="s">&quot;istia.st.struts.personne.FormulaireBean&quot;</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="p">/&gt;</span>
 </code></pre></div>
 <ul>
-  <li>La configurazione dell&#x27;azione <b>/main </b>è cambiata. Questa azione è responsabile dell&#x27;elaborazione dei valori del modulo. Pertanto, dobbiamo fornire le informazioni di cui ha bisogno riguardo al modulo:
+  <li>La configurazione dell’azione <b>/main </b>è cambiata. Questa azione è incaricata di elaborare i valori del modulo. Pertanto, è necessario fornirle le informazioni di cui ha bisogno nel modulo stesso:
   </li>
 </ul>
 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="w">      </span><span class="nt">&lt;action</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/main&quot;</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">          </span><span class="na">name=</span><span class="s">&quot;frmPersonne&quot;</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">            </span><span class="na">scope=</span><span class="s">&quot;session&quot;</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">            </span><span class="na">validate=</span><span class="s">&quot;true&quot;</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">            </span><span class="na">input=</span><span class="s">&quot;/erreurs.do&quot;</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">          </span><span class="na">parameter=</span><span class="s">&quot;/vues/main.html&quot;</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;org.apache.struts.actions.ForwardAction&quot;</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">      </span><span class="nt">/&gt;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>      &lt;action
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>          path=&quot;/main&quot;
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>          name=&quot;frmPersonne&quot;
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>            scope=&quot;session&quot;
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>            validate=&quot;true&quot;
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>            input=&quot;/erreurs.do&quot;
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>          parameter=&quot;/vues/main.html&quot;
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>          type=&quot;org.apache.struts.actions.ForwardAction&quot;
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>      /&gt;
 </code></pre></div>
-<p>Il servlet <strong>/main</strong> elaborerà un modulo, al quale deve essere assegnato un nome. L&#x27;attributo <strong>name</strong> si occupa di questo. Questo nome deve fare riferimento all&#x27;attributo <strong>name</strong> di una delle sezioni <strong>&lt;form-bean&gt;</strong>, in questo caso <strong>frmPersonne</strong>. </p>
-<p>L&#x27;attributo <strong>scope=&quot;session&quot;</strong> indica che i valori del modulo devono essere memorizzati nella sessione. Ciò non è sempre necessario. In questo caso, lo è. Infatti, nelle viste <strong>/reponse.do</strong> e <strong>/erreurs.do</strong>, troviamo dei link che rimandano al modulo. In entrambi i casi, vogliamo visualizzare il modulo con i valori inseriti dall&#x27;utente durante un precedente scambio client-server. Da qui la necessità di memorizzare il modulo nella sessione.</p>
-<p>L&#x27;attributo <strong>validate</strong> indica se il metodo <strong>validate</strong> dell&#x27;oggetto <strong>frmPersonne</strong> debba essere chiamato o meno. Questo metodo viene utilizzato per verificare la validità dei dati del modulo. Qui specifichiamo che i dati devono essere verificati, il che significa che dovremo scrivere un metodo <strong>validate</strong> nella classe <strong>FormulaireBean</strong>. Il metodo <strong>validate</strong> del modulo viene chiamato dal controller Struts prima che venga invocato il servlet <strong>/main</strong>. Esso restituisce un oggetto <strong>ActionErrors</strong>, che è analogo a un elenco di errori. Se questo elenco esiste e non è vuoto, il controller Struts si fermerà lì e invierà come risposta la vista specificata dall’attributo <strong>input</strong>. La vista riceverà l&#x27;elenco <strong>ActionErrors</strong> nella richiesta, che potrà visualizzare utilizzando il tag <strong>&lt;html:errors&gt;</strong>. Sopra, specifichiamo che in caso di errori, il servlet <strong>/main</strong> deve inviare la vista <strong>/errors.do</strong>. Ricordiamo che questa vista è associata al seguente URL: <strong>/views/errors.response.jsp</strong>:</p>
+<p>Il servlet <strong>/main</strong> elaborerà un modulo a cui è necessario assegnare un nome. A svolgere questa funzione è l&#x27;attributo <strong>name</strong>. Questo nome deve fare riferimento all&#x27;attributo <strong>name</strong> di una delle sezioni <strong>&lt;form-bean&gt;</strong>, in questo caso <strong>frmPersonne</strong>. </p>
+<p>L&#x27;attributo <strong>scope=&quot;session&quot;</strong> indica che i valori del modulo devono essere memorizzati nella sessione. Ciò non è sempre necessario. In questo caso, però, lo è. Infatti, nelle viste <strong>/reponse.do</strong> e <strong>/erreurs.do</strong> sono presenti dei link che rimandano al modulo. In entrambi i casi, vogliamo visualizzare il modulo con i valori inseriti dall&#x27;utente durante un precedente scambio client-server. Da qui la necessità di memorizzare il modulo nella sessione.</p>
+<p>L&#x27;attributo <strong>validate</strong> indica se il metodo <strong>validate</strong> dell&#x27;oggetto <strong>frmPersonne</strong> debba essere chiamato o meno. Questo metodo serve a verificare la validità dei dati del modulo. In questo caso, specifichiamo che i dati devono essere verificati, il che implica che dovremo scrivere un metodo <strong>validate</strong> nella classe <strong>FormulaireBean</strong>. Il metodo <strong><code>validate</code></strong> del modulo viene chiamato dal controller Struts prima che venga richiamato il servlet <strong><code>/main</code></strong>. Restituisce come risultato un oggetto di tipo <code>**ActionErrors</code>,<strong> che è analogo a un elenco di errori. Se tale elenco esiste ed è non vuoto, il controller Struts si fermerà a quel punto e invierà come risposta la vista indicata dall’attributo </strong><code>input</code><strong>. La vista riceverà nella richiesta l’elenco </strong>ActionErrors<strong>, che potrà visualizzare tramite il tag </strong>&lt;html:errors&gt;<strong>. Quanto sopra indica che, in caso di errori, il servlet </strong>/main<strong> deve inviare la vista </strong>/erreurs.do<strong>. Ricordiamo che questa vista è associata alla seguente vista /URL </strong>/vues/erreurs.reponse.jsp**:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-html.tld&quot; prefix=&quot;html&quot; %&gt;
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
@@ -892,12 +894,12 @@
 <a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>La vista utilizza correttamente il tag <strong>&lt;html:errors&gt;</strong>, che visualizzerà l&#x27;elenco degli errori. In questo elenco di errori non troverete messaggi di errore, ma identificatori di messaggi presenti nel file a cui fa riferimento il tag <strong>&lt;message-resources&gt;</strong> (nota: <strong>risorse</strong> con una sola <strong>&quot;s&quot;</strong>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="w">    </span><span class="nt">&lt;message-resources</span><span class="w"> </span><span class="na">parameter=</span><span class="s">&quot;ressources.personneressources&quot;</span><span class="nt">/&gt;</span><span class="w">    </span>
+<p>La vista utilizza correttamente il tag <strong>&lt;html:errors&gt;</strong>, che consentirà di visualizzare l&#x27;elenco degli errori. In questo elenco di errori non si trovano messaggi di errore, ma identificatori di messaggi presenti nel file a cui fa riferimento il tag <strong>&lt;message-resources&gt;</strong> (attenzione: <strong>resources</strong> con una sola <strong>&quot;s&quot;</strong>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>    &lt;message-resources parameter=&quot;ressources.personneressources&quot;/&gt;    
 </code></pre></div>
-<p>Il tag riportato di seguito indica che il file contenente i messaggi utilizzati dall&#x27;applicazione si trova nel file <strong>WEB-INF/classes/ressources/personneressources.properties</strong>:</p>
+<p>Il tag riportato di seguito indica che il file contenente i messaggi utilizzati dall’applicazione si trova nel file <strong>WEB-INF/classes/ressources/personneressources.properties</strong>:</p>
 <p><img src="images/100000000000018D0000006A37D26FDA.png" width="397" height="106" style="width:10.502cm;height:2.805cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018D0000006A37D26FDA.png" /></p>
-<p>Cosa contiene questo file? Si tratta di un file di proprietà corrispondente alla classe Java <strong>Properties</strong>, ovvero un insieme di righe <strong>chiave=valore</strong>:</p>
+<p>Cosa si trova in questo file? Si tratta di un file di proprietà corrispondente alla classe <strong>Properties</strong> di Java, ovvero un insieme di righe <strong>chiave=valore</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>errors.header=&lt;ul&gt;
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>errors.footer=&lt;/ul&gt;
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>personne.formulaire.nom.vide=&lt;li&gt;Vous devez indiquer un nom&lt;/li&gt;
@@ -907,27 +909,27 @@
 <ul>
   <li>consente di modificare i messaggi dell&#x27;applicazione senza doverla ricompilare
   </li>
-  <li>consente l&#x27;internazionalizzazione delle applicazioni Struts. È possibile creare più file di risorse, uno per ogni lingua. Struts utilizzerà automaticamente il file di messaggi corretto, purché vengano seguite determinate convenzioni di denominazione.
+  <li>consente l&#x27;internazionalizzazione delle applicazioni Struts. È infatti possibile creare più file di risorse, uno per ogni lingua. Struts utilizzerà automaticamente il file di messaggi corretto, a condizione che vengano rispettate determinate convenzioni nella denominazione di tali file.
   </li>
 </ul>
 
 <ul>
-  <li>Se il metodo <b>validate</b> del modulo restituisce un elenco di errori vuoto, il controller Struts chiama il metodo <b>execute </b>del servlet <b>ForwardAction</b>. È importante comprendere che quando viene eseguito il metodo <b>execute</b> del servlet, significa che i dati del modulo sono stati ritenuti validi (a condizione, ovviamente, che siano stati convalidati tramite validate=&quot;true&quot;). È all&#x27;interno del metodo <b>execute </b>del servlet associato all&#x27;azione che lo sviluppatore elabora effettivamente il modulo. È qui che avviene il nucleo dell&#x27;elaborazione (logica dell&#x27;applicazione, uso delle classi di business e delle classi di accesso ai dati). In definitiva, il metodo restituisce un oggetto <b>ActionForward </b>che indica al renderer quale vista inviare al client. Qui abbiamo utilizzato l&#x27;azione <b>ForwardAction</b> predefinita di Struts. Il suo metodo <b>execute </b>restituisce semplicemente un <b>ActionForward </b>che punta all&#x27;URL specificato dall&#x27;attributo<b> parameter</b>:
+  <li>Se il metodo <b>validate </b>del modulo restituisce un elenco di errori vuoto, il controller Struts chiama il metodo <b>execute </b>del servlet <b>ForwardAction</b>. È importante comprendere che quando il metodo <b>`execute` </b>del servlet viene eseguito, significa che i dati del modulo sono stati considerati validi (purché, ovviamente, siano stati verificati tramite `validate=&quot;true&quot;`). È nel metodo <b>`execute` </b>del servlet associato all’azione che lo sviluppatore elabora effettivamente il modulo. È qui che si trova il cuore dell’elaborazione (logica applicativa, utilizzo di classi di business e di classi di accesso ai dati). Alla fine, il metodo restituisce un risultato di tipo <b>ActionForward </b>che indica al costruttore quale vista deve essere inviata in risposta al client. In questo caso abbiamo utilizzato l’azione predefinita <b>ForwardAction </b>di Struts. Il suo metodo <b>`execute` </b>si limita a restituire un <b>ActionForward </b>che punta al URL indicato dall’attributo `<b>parameter`</b>:
   </li>
 </ul>
 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="w">      </span><span class="nt">&lt;action</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/main&quot;</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">          </span><span class="na">name=</span><span class="s">&quot;frmPersonne&quot;</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">            </span><span class="na">validate=</span><span class="s">&quot;true&quot;</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">            </span><span class="na">input=</span><span class="s">&quot;/erreurs.do&quot;</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">          </span><span class="na">parameter=</span><span class="s">&quot;/vues/main.html&quot;</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;org.apache.struts.actions.ForwardAction&quot;</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">      </span><span class="nt">/&gt;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>      &lt;action
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>          path=&quot;/main&quot;
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>          name=&quot;frmPersonne&quot;
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>            validate=&quot;true&quot;
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>            input=&quot;/erreurs.do&quot;
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>          parameter=&quot;/vues/main.html&quot;
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>          type=&quot;org.apache.struts.actions.ForwardAction&quot;
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>      /&gt;
 </code></pre></div>
 <p>Quindi, se i dati del modulo sono validi, l&#x27;azione <strong>/main</strong> restituirà la vista <strong>/vues/main.html</strong> che abbiamo già utilizzato.</p>
-<h2 id="32-la-nuova-classe-formbean">3.2. <span style="color: #4f81bd">La nuova classe FormBean</span></h2>
-<p>Abbiamo già creato una versione iniziale della classe <strong>FormBean</strong> responsabile della memorizzazione dei dati (nome, età) provenienti <strong>dal</strong> modulo <strong>formulaire.personne.jsp</strong>. Questa versione non convalidava i dati. Ora dobbiamo farlo poiché abbiamo specificato nel file <strong>struts-config.xml</strong> che i dati del modulo devono essere convalidati (<strong>validate=&quot;true&quot;</strong>) prima di essere passati al servlet <strong>ForwardAction</strong>. Il codice della classe diventa il seguente:</p>
+<h2 id="32-la-nuova-classe-formulairebean">3.2. <span style="color: #4f81bd">La nuova classe FormulaireBean</span></h2>
+<p>Abbiamo già creato una prima versione della classe <strong>FormulaireBean</strong> incaricata di memorizzare i dati (nome, età) del modulo <strong>formulaire.personne.jsp</strong>. Questa versione non verificava la validità dei dati. Ora dobbiamo farlo, poiché nel file <strong>struts-config.xml</strong> abbiamo specificato che i dati del modulo devono essere verificati (<strong>validate=&quot;true&quot;</strong>) prima di essere trasmessi al servlet <strong>ForwardAction</strong>. Il codice della classe diventa il seguente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">istia.st.struts.personne</span><span class="p">;</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javax.servlet.http.*</span><span class="p">;</span>
@@ -935,7 +937,7 @@
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">FormulaireBean</span>
 <a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">  </span><span class="kd">extends</span><span class="w"> </span><span class="n">ActionForm</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">   </span><span class="c1">// name</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">   </span><span class="c1">// nome</span>
 <a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
 <a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getNom</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">nom</span><span class="p">;</span>
@@ -945,7 +947,7 @@
 <a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nom</span><span class="p">;</span>
 <a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>
-<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="w">   </span><span class="c1">// age</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="w">   </span><span class="c1">// età</span>
 <a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
 <a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getAge</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">age</span><span class="p">;</span>
@@ -955,102 +957,102 @@
 <a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">age</span><span class="p">;</span>
 <a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>
-<a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a><span class="w">   </span><span class="c1">// validation</span>
+<a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a><span class="w">   </span><span class="c1">// convalida</span>
 <a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">ActionErrors</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="n">ActionMapping</span><span class="w"> </span><span class="n">mapping</span><span class="p">,</span><span class="w"> </span><span class="n">HttpServletRequest</span><span class="w"> </span><span class="n">request</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a><span class="w">    </span><span class="c1">// error management</span>
+<a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a><span class="w">    </span><span class="c1">// gestione degli errori</span>
 <a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a><span class="w">    </span><span class="n">ActionErrors</span><span class="w"> </span><span class="n">erreurs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionErrors</span><span class="p">();</span>
-<a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a><span class="w">     </span><span class="c1">// name must be non-empty</span>
+<a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a><span class="w">     </span><span class="c1">// il cognome non deve essere vuoto</span>
 <a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">nom</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">nom</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-8-34" name="__codelineno-8-34" href="#__codelineno-8-34"></a><span class="w">      </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;nomvide&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;personne.formulaire.nom.vide&quot;</span><span class="p">));</span>
-<a id="__codelineno-8-35" name="__codelineno-8-35" href="#__codelineno-8-35"></a><span class="w">       </span><span class="c1">// age must be a positive integer</span>
+<a id="__codelineno-8-35" name="__codelineno-8-35" href="#__codelineno-8-35"></a><span class="w">       </span><span class="c1">// l&#39;età deve essere un numero intero positivo</span>
 <a id="__codelineno-8-36" name="__codelineno-8-36" href="#__codelineno-8-36"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-8-37" name="__codelineno-8-37" href="#__codelineno-8-37"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">age</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">age</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-8-38" name="__codelineno-8-38" href="#__codelineno-8-38"></a><span class="w">      </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;agevide&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;personne.formulaire.age.vide&quot;</span><span class="p">));</span>
 <a id="__codelineno-8-39" name="__codelineno-8-39" href="#__codelineno-8-39"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-8-40" name="__codelineno-8-40" href="#__codelineno-8-40"></a><span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-8-41" name="__codelineno-8-41" href="#__codelineno-8-41"></a><span class="w">      </span><span class="c1">// age must be a positive integer</span>
+<a id="__codelineno-8-41" name="__codelineno-8-41" href="#__codelineno-8-41"></a><span class="w">      </span><span class="c1">// l&#39;età deve essere un numero intero positivo</span>
 <a id="__codelineno-8-42" name="__codelineno-8-42" href="#__codelineno-8-42"></a><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">age</span><span class="p">.</span><span class="na">matches</span><span class="p">(</span><span class="s">&quot;^\\s*\\d+\\s*$&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-8-43" name="__codelineno-8-43" href="#__codelineno-8-43"></a><span class="w">        </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;ageincorrect&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;personne.formulaire.age.incorrect&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">));</span>
-<a id="__codelineno-8-44" name="__codelineno-8-44" href="#__codelineno-8-44"></a><span class="w">        </span><span class="c1">// return the list of errors</span>
+<a id="__codelineno-8-44" name="__codelineno-8-44" href="#__codelineno-8-44"></a><span class="w">        </span><span class="c1">// viene restituito l&#39;elenco degli errori</span>
 <a id="__codelineno-8-45" name="__codelineno-8-45" href="#__codelineno-8-45"></a><span class="w">      </span><span class="p">}</span>
 <a id="__codelineno-8-46" name="__codelineno-8-46" href="#__codelineno-8-46"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="c1">//if</span>
-<a id="__codelineno-8-47" name="__codelineno-8-47" href="#__codelineno-8-47"></a><span class="w">     </span><span class="c1">// return the error list</span>
+<a id="__codelineno-8-47" name="__codelineno-8-47" href="#__codelineno-8-47"></a><span class="w">     </span><span class="c1">// si restituisce l&#39;elenco degli errori</span>
 <a id="__codelineno-8-48" name="__codelineno-8-48" href="#__codelineno-8-48"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">erreurs</span><span class="p">;</span>
 <a id="__codelineno-8-49" name="__codelineno-8-49" href="#__codelineno-8-49"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-8-50" name="__codelineno-8-50" href="#__codelineno-8-50"></a><span class="p">}</span>
 </code></pre></div>
-<p>La novità risiede nell&#x27;implementazione del metodo <strong>validate</strong>. Questo metodo viene chiamato dal controller Struts dopo aver popolato gli attributi <strong>name</strong> e <strong>age</strong> della classe con i valori provenienti dai campi del modulo con lo stesso nome. Deve verificare la validità degli attributi <strong>name</strong> e <strong>age</strong>. Il codice sopra riportato è piuttosto semplice:</p>
+<p>La novità risiede nella scrittura del metodo <strong><code>validate**</code>. Questo viene chiamato dal controller Struts </strong>dopo<strong> che quest&#x27;ultimo ha assegnato agli attributi </strong><code>nom</code><strong> e </strong><code>age</code><strong> della classe i valori dei campi del modulo con lo stesso nome. Deve verificare la validità degli attributi </strong><code>nom</code><strong> e </strong><code>age</code>**. Il codice sopra riportato è abbastanza semplice da comprendere:</p>
 <ul>
-  <li>viene creato un elenco di errori vuoto (<b>ActionErrors errors</b>)
+  <li>viene creato un elenco di errori (<b>ActionErrors errori</b>) vuoto
   </li>
-  <li>viene controllato il campo <b>name</b>. Se è vuoto, viene aggiunto un errore all&#x27;elenco <b>degli errori </b>utilizzando il metodo<b> ActionErrors.add(&quot;key&quot;, ActionError)</b>.
+  <li>viene verificato il campo <b>«nome</b>». Se è vuoto, viene aggiunto un errore all’elenco <b>degli errori </b>tramite il metodo <b>ActionErrors.add(&quot;chiave&quot;, ActionError)</b>.
   </li>
-  <li>Lo stesso viene fatto se il campo <b>age </b>non è un numero intero.
+  <li>Si procede allo stesso modo se il campo <b>«età» </b>non è un numero intero.
   </li>
-  <li>il metodo <b>validate </b>restituisce l&#x27;elenco degli errori (<b>ActionErrors errors</b>) al controller Struts. Se <b>errors </b>è <b>nullo </b>o se <b>errors.size() </b>è 0, il controller considera che non ci siano stati errori. Eseguirà quindi il metodo <b>execute </b>della classe <b>Action </b>associata all&#x27;azione (<b>type=&quot;org.apache.struts.actions.ForwardAction&quot;</b>). Altrimenti, restituirà la vista associata agli errori del modulo (<b>input=&quot;/errors.do&quot;</b>).
+  <li>Il metodo <b>validate </b>restituisce al controller Struts l&#x27;elenco degli errori (<b>ActionErrors errori</b>). Se <b>errori </b>è uguale a <b>null </b>o se <b>erreurs.size() </b>è uguale a 0, il controller considera che non ci siano stati errori. A quel punto farà eseguire il metodo <b>`execute` </b>della classe <b>`Action` </b>associata all’azione (<b>type=&quot;org.apache.struts.actions.ForwardAction&quot;</b>). In caso contrario, restituirà la vista associata alla presenza di errori nel modulo (<b>input=&quot;/erreurs.do&quot;</b>).
   </li>
 </ul>
 
-<p>Un errore viene aggiunto all&#x27;elenco <strong>ActionErrors</strong> tramite <strong>ActionErrors.add(&quot;errorKey&quot;, new ActionError(&quot;messageKey&quot;[,param0, param1, param2, param3]))</strong>. Il primo parametro, &quot;<strong>errorKey</strong>&quot;, serve a identificare in modo univoco un elemento <strong>ActionError</strong> nell&#x27;elenco <strong>ActionErrors</strong>, proprio come in un dizionario. Può essere una stringa qualsiasi. <strong>ActionError</strong> è un oggetto associato a un messaggio di errore tramite il suo costruttore <strong>ActionError(String errorKey[,String param0, String param1, String param2, String param3]),</strong> dove <strong>errorKey</strong> è l&#x27;identificatore del messaggio associato all&#x27;errore e fino a 4 parametri opzionali. L&#x27;identificatore <strong>keyMessage</strong> non è arbitrario. È uno degli identificatori presenti nel file specificato dal tag <strong>&lt;message-resources&gt;</strong> nel file <strong>struts-config.xml</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="w">    </span><span class="nt">&lt;message-resources</span><span class="w"> </span><span class="na">parameter=</span><span class="s">&quot;ressources.personneressources&quot;</span><span class="nt">/&gt;</span><span class="w">    </span>
+<p>Si aggiunge un errore all’elenco <strong>ActionErrors errori</strong> tramite <strong>ActionErrors.add(&quot;cléErreur&quot;, new ActionError(&quot;cléMessage&quot;[,param0, param1, param2, param3]))</strong>. Il primo parametro &quot;<strong>cléErreur</strong>&quot; serve a identificare in modo univoco un elemento <strong>ActionError</strong> nell&#x27;elenco <strong>ActionErrors</strong>, un po&#x27; come in un dizionario. Può essere qualsiasi valore. <strong>ActionError</strong> è un oggetto che viene associato a un messaggio di errore tramite il suo costruttore <strong>ActionError(String cléMessage[,String param0, String param1, String param2, String param3]),</strong> dove <strong>cléMessage</strong> è l’identificatore del messaggio associato all’errore e <strong>si possono specificare</strong> fino a 4 parametri facoltativi. L&#x27;identificatore <strong>cléMessage</strong> non è casuale. Si tratta di uno degli identificatori presenti nel file indicato dal tag <strong>&lt;message-resources&gt;</strong> del file <strong>struts-config.xml</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>    &lt;message-resources parameter=&quot;ressources.personneressources&quot;/&gt;    
 </code></pre></div>
-<p>Si noti che questo file (in realtà <strong>WEB-INF/classes/resources/personneressources.properties</strong>) contiene le seguenti chiavi:</p>
+<p>Ricordiamo che questo file (in realtà <strong>WEB-INF/classes/ressources/personneressources.properties</strong>) contiene le seguenti chiavi:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>errors.header=&lt;ul&gt;
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>errors.footer=&lt;/ul&gt;
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>personne.formulaire.nom.vide=&lt;li&gt;Vous devez indiquer un nom&lt;/li&gt;
 <a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>personne.formulaire.age.incorrect=&lt;li&gt;L&#39;âge [{0}] est incorrect&lt;/li&gt;
 </code></pre></div>
-<p>Possiamo verificare che le chiavi dei messaggi utilizzate dal metodo <strong>validate</strong> della classe <strong>FormBean</strong> esistano effettivamente nel file sopra riportato. Abbiamo utilizzato il tag HTML <strong>&lt;li&gt;</strong> per ogni messaggio di errore in modo che il tag <strong>&lt;html:errors&gt;</strong> li visualizzi come un elenco HTML. Abbiamo visto che l&#x27;oggetto <strong>ActionError</strong> può essere costruito non solo con una chiave di messaggio, ma anche con parametri aggiuntivi:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">public</span><span class="w"> </span><span class="nf">ActionError</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">cléMessage</span><span class="o">[</span><span class="p">,</span><span class="n">String</span><span class="w"> </span><span class="n">param0</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">param1</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">param2</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">param3</span><span class="o">]</span><span class="p">)</span>
+<p>È possibile verificare che le chiavi dei messaggi utilizzate dal metodo <strong>validate</strong> della classe <strong>FormulaireBean</strong> siano effettivamente presenti nel file sopra indicato. Per ogni messaggio di errore è stato utilizzato il tag HTML <strong>&lt;li&gt;,</strong> in modo che il tag <strong>&lt;html:errors&gt;</strong> li visualizzi come un elenco HTML. Abbiamo visto che l’oggetto <strong>ActionError</strong> può essere costruito non solo con una chiave di messaggio, ma anche con parametri aggiuntivi:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>public ActionError(String cléMessage[,String param0, String param1, String param2, String param3])
 </code></pre></div>
-<p>Se un <strong>ActionError</strong> è stato costruito con parametri aggiuntivi (fino a un massimo di quattro), questi sono accessibili nel testo del messaggio tramite la notazione da {0} a {3}. Pertanto, il metodo <strong>validate</strong> di <strong>FormulaireBean</strong> costruisce un <strong>ActionError</strong> con la chiave <strong>personne.formulaire.age.incorrect</strong> e il parametro aggiuntivo param0 <strong>age</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="w">      </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;age&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;personne.formulaire.age.incorrect&quot;</span><span class="p">,</span><span class="n">age</span><span class="p">));</span>
+<p>Se un <strong>ActionError</strong> è stato creato con parametri aggiuntivi (fino a un massimo di quattro), questi sono accessibili nel testo del messaggio tramite la notazione da {0} a {3}. Pertanto, il metodo <strong>validate</strong> di <strong>FormulaireBean</strong> genera un <strong>ActionError</strong> con la chiave <strong>personne.formulaire.age.incorrect</strong> e il parametro aggiuntivo param0 <strong>age</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>      erreurs.add(&quot;age&quot;, new ActionError(&quot;personne.formulaire.age.incorrect&quot;,age));
 </code></pre></div>
-<p>Il messaggio associato alla chiave <code>**person.form.age.incorrect**</code> nel file <strong>.properties</strong> è </p>
+<p>Il messaggio associato, nel file <strong>.properties</strong> dei messaggi, alla chiave <strong>personne.formulaire.age.incorrect</strong> è </p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>personne.formulaire.age.incorrect=&lt;li&gt;L&#39;âge [{0}] est incorrect&lt;/li&gt;
 </code></pre></div>
-<p>Il {0} verrà sostituito dal valore dell&#x27;età. Infine, i messaggi con le chiavi <strong>errors.header</strong> ed <strong>errors.footer</strong> verranno scritti rispettivamente prima e dopo l&#x27;elenco degli errori. In questo caso, queste due chiavi verranno utilizzate per includere i tag HTML <strong>&lt;ul&gt;</strong> e <strong>&lt;/ul&gt;,</strong> che devono racchiudere i tag <strong>&lt;li&gt;</strong>.</p>
-<h2 id="33-test-di-convalida-del-modulo">3.3. <span style="color: #4f81bd"><strong><span style="color: #4f81bd">Test di convalida del modulo</span></strong></span></h2>
-<p>Siamo pronti a testare la validità del modulo. Di seguito è riportato un promemoria su dove devono essere posizionati i vari componenti dell&#x27;applicazione:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>le viste
+<p>Il {0} verrà sostituito dal valore dell&#x27;età. Infine, i messaggi con le chiavi <strong>errors.header</strong> e <strong>errors.footer</strong> verranno inseriti rispettivamente prima e dopo l&#x27;elenco degli errori. In questo caso, queste due chiavi serviranno a includere i tag HTML <strong>&lt;ul&gt;</strong> e <strong>&lt;/ul&gt;,</strong> che devono racchiudere i tag <strong>&lt;li&gt;</strong>.</p>
+<h2 id="33-i-test-di-validita-del-modulo">3.3. <span style="color: #4f81bd">I test di validità del modulo</span></h2>
+<p>Siamo pronti per i test di validità del modulo. Ricordiamo di seguito dove devono essere posizionati i diversi componenti dell’applicazione:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>les vues
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000016900000083E501C2E5.png" width="361" height="131" style="display:inline-block; margin:4px;width:9.55cm;height:3.466cm;" class="odt-zoomable" data-zoom-src="images/100000000000016900000083E501C2E5.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>i file di configurazione
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016900000083E501C2E5.png" width="361" height="131" style="display:inline-block; margin:4px;width:9.55cm;height:3.466cm;" class="odt-zoomable" data-zoom-src="images/100000000000016900000083E501C2E5.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>les fichiers de configuration
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001570000009700B069CB.png" width="343" height="151" style="display:inline-block; margin:4px;width:9.073cm;height:3.993cm;" class="odt-zoomable" data-zoom-src="images/10000000000001570000009700B069CB.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>il file dei messaggi
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001570000009700B069CB.png" width="343" height="151" style="display:inline-block; margin:4px;width:9.073cm;height:3.995cm;" class="odt-zoomable" data-zoom-src="images/10000000000001570000009700B069CB.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>le fichier des messages
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000018A0000007612ED60C5.png" width="394" height="118" style="display:inline-block; margin:4px;width:10.423cm;height:3.122cm;" class="odt-zoomable" data-zoom-src="images/100000000000018A0000007612ED60C5.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>le classi
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000018A0000007612ED60C5.png" width="394" height="118" style="display:inline-block; margin:4px;width:10.423cm;height:3.122cm;" class="odt-zoomable" data-zoom-src="images/100000000000018A0000007612ED60C5.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>les classes
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001F100000067AAC21268.png" width="497" height="103" style="display:inline-block; margin:4px;width:13.148cm;height:2.725cm;" class="odt-zoomable" data-zoom-src="images/10000000000001F100000067AAC21268.png" /></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001F100000067AAC21268.png" width="497" height="103" style="display:inline-block; margin:4px;width:13.148cm;height:2.725cm;" class="odt-zoomable" data-zoom-src="images/10000000000001F100000067AAC21268.png" /></td></tr></table>
 
 <h3 id="331-test-1">3.3.1. <span style="color: #4f81bd">Test 1</span></h3>
-<p>Riavvia Tomcat in modo che legga i nuovi file di configurazione, quindi inserisci l&#x27;URL <strong>http://localhost:8080/strutspersonne/formulaire.do</strong>:</p>
-<p><img src="images/1000000000000191000000FB1E91DDC5.png" width="401" height="251" style="width:10.608cm;height:6.639cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000191000000FB1E91DDC5.png" /></p>
+<p>Riavviamo Tomcat affinché legga i nuovi file di configurazione, quindi richiediamo <strong>l&#x27;http://localhost:8080/strutspersonne/formulaire.do</strong>: URL:</p>
+<p><img src="images/1000000000000191000000FB1E91DDC5.png" width="401" height="251" style="width:10.608cm;height:6.641cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000191000000FB1E91DDC5.png" /></p>
 <p>Spiegazioni:</p>
 <ul>
-  <li>In <b>struts-config.html </b>è stata utilizzata la seguente sezione:
+  <li>in <b>struts-config.html </b>è stata sfruttata la seguente sezione:
   </li>
 </ul>
 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="w">      </span><span class="nt">&lt;action</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/formulaire&quot;</span>
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">          </span><span class="na">parameter=</span><span class="s">&quot;/vues/formulaire.personne.jsp&quot;</span>
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;org.apache.struts.actions.ForwardAction&quot;</span>
-<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">      </span><span class="nt">/&gt;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>      &lt;action
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>          path=&quot;/formulaire&quot;
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>          parameter=&quot;/vues/formulaire.personne.jsp&quot;
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>          type=&quot;org.apache.struts.actions.ForwardAction&quot;
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>      /&gt;
 </code></pre></div>
-<p>Se visualizziamo il codice HTML della pagina ricevuta, vediamo che il tag &lt;<strong>form</strong>&gt; nella pagina è il seguente:</p>
+<p>Se visualizziamo il codice HTML della pagina ricevuta, vediamo che il tag &lt;<strong>form</strong>&gt; della pagina è il seguente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>      <span class="p">&lt;</span><span class="nt">form</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;frmPersonne&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;/strutspersonne/main.do&quot;</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Il pulsante [Invia], che è di tipo <strong>submit,</strong> invierà quindi i dati del modulo all&#x27;URL <strong>/strutspersonne/main.do</strong>. </p>
+<p>Il pulsante [Envoyer], che è di tipo <strong>submit,</strong> invierà quindi i dati del modulo a URL <strong>/strutspersonne/main.do</strong>. </p>
 <h3 id="332-test-2">3.3.2. <span style="color: #4f81bd">Test 2</span></h3>
-<p>Proviamo a utilizzare il pulsante [Invia] lasciando i campi di immissione vuoti. Otteniamo la seguente risposta:</p>
+<p>Utilizziamo il pulsante [Envoyer] lasciando vuoti i campi di inserimento. Otteniamo la seguente risposta:</p>
 <p><img src="images/10000000000001FD000000DD162BC24A.png" width="509" height="221" style="width:13.466cm;height:5.847cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001FD000000DD162BC24A.png" /></p>
 <p>Spiegazioni:</p>
 <ul>
-  <li>Come indicato sopra, i dati del modulo sono stati inviati all&#x27;URL <b>/strutspersonne/main.do</b>. Sono state quindi utilizzate le seguenti sezioni del file<b> struts-config.xml</b>:
+  <li>come indicato in precedenza, i dati del modulo sono stati inviati a URL <b>/strutspersonne/main.do</b>. Sono state quindi utilizzate le seguenti sezioni del file <b>struts-config.xml</b>:
   </li>
 </ul>
 
@@ -1069,7 +1071,7 @@
 <a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>          <span class="na">type</span><span class="o">=</span><span class="s">&quot;org.apache.struts.actions.ForwardAction&quot;</span>
 <a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>      <span class="p">/&gt;</span>
 </code></pre></div>
-<p>È stata attivata l&#x27;azione <strong>/main</strong>. Essa utilizza il modulo <strong>frmPersonne</strong> (<strong>name=&quot;frmPersonne&quot;</strong>). Il controller Struts ha quindi istanziato, se necessario, un oggetto della classe <strong>FormulaireBean</strong> (<strong>type=&quot;istia.st.struts.personne.FormulaireBean&quot;</strong> nel tag <strong>form-bean</strong>). Ha popolato gli attributi <strong>name</strong> e <strong>age</strong> di questo oggetto con i campi <strong>omonimi</strong> nel modulo HTML:</p>
+<p>È stata attivata l&#x27;azione <strong>/main</strong>. Essa utilizza il modulo <strong>frmPersonne</strong> (<strong>name=&quot;frmPersonne&quot;</strong>). Il controller Struts ha quindi istanziato, se necessario, un oggetto della classe <strong>FormulaireBean</strong> (<strong>type=&quot;istia.st.struts.personne.FormulaireBean&quot;</strong> nel tag <strong>form-bean</strong>). Ha popolato gli attributi <strong>«nome»</strong> e <strong>«età»</strong> di tale oggetto con i campi <strong>omonimi</strong> del modulo HTML:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>          <span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
 <a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>            <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
 <a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>              <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Nom<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
@@ -1082,48 +1084,48 @@
 <a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>            <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
 <a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>        <span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Una volta fatto ciò, il controller Struts chiama il metodo <strong>validate</strong> dell&#x27;oggetto <strong>FormBean</strong> poiché l&#x27;attributo <strong>validate</strong> dell&#x27;azione <strong>/main</strong> è impostato su <strong>true</strong> nel file di configurazione:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="w">      </span><span class="nt">&lt;action</span>
-<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/main&quot;</span>
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">          </span><span class="na">name=</span><span class="s">&quot;frmPersonne&quot;</span>
-<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">            </span><span class="na">validate=</span><span class="s">&quot;true&quot;</span>
-<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">            </span><span class="na">input=</span><span class="s">&quot;/erreurs.do&quot;</span>
-<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="w">          </span><span class="na">parameter=</span><span class="s">&quot;/vues/main.html&quot;</span>
-<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;org.apache.struts.actions.ForwardAction&quot;</span>
-<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="w">      </span><span class="nt">/&gt;</span>
+<p>Una volta fatto ciò, il controller Struts ha chiamato il metodo <strong><code>validate</code></strong> dell&#x27;oggetto <code>**FormulaireBean</code><strong>, poiché l&#x27;attributo </strong><code>validate</code><strong> dell&#x27;azione <code>**/main</code></strong> è impostato su <strong><code>true</code></strong> nel file di configurazione:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>      &lt;action
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>          path=&quot;/main&quot;
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>          name=&quot;frmPersonne&quot;
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>            validate=&quot;true&quot;
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>            input=&quot;/erreurs.do&quot;
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>          parameter=&quot;/vues/main.html&quot;
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>          type=&quot;org.apache.struts.actions.ForwardAction&quot;
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>      /&gt;
 </code></pre></div>
-<p>Il metodo <strong>validate</strong> della classe <strong>FormBean</strong> è il seguente:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="w">  </span><span class="c1">// validation</span>
-<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">ActionErrors</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="n">ActionMapping</span><span class="w"> </span><span class="n">mapping</span><span class="p">,</span><span class="w"> </span><span class="n">HttpServletRequest</span><span class="w"> </span><span class="n">request</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">    </span><span class="c1">// error management</span>
-<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">    </span><span class="n">ActionErrors</span><span class="w"> </span><span class="n">erreurs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionErrors</span><span class="p">();</span>
-<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">     </span><span class="c1">// name must be non-empty</span>
-<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">nom</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">nom</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w">      </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;nomvide&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;personne.formulaire.nom.vide&quot;</span><span class="p">));</span>
-<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="w">       </span><span class="c1">// age must be a positive integer</span>
+<p>Il metodo <strong>validate</strong> della classe <strong>FormulaireBean</strong> è il seguente:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="w">  </span><span class="c1">// convalida</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="kr">public</span><span class="w"> </span><span class="nx">ActionErrors</span><span class="w"> </span><span class="nx">validate</span><span class="p">(</span><span class="nx">ActionMapping</span><span class="w"> </span><span class="nx">mapping</span><span class="p">,</span><span class="w"> </span><span class="nx">HttpServletRequest</span><span class="w"> </span><span class="nx">request</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">    </span><span class="c1">// gestione degli errori</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">    </span><span class="nx">ActionErrors</span><span class="w"> </span><span class="nx">erreurs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ActionErrors</span><span class="p">();</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">     </span><span class="c1">// il nome non deve essere vuoto</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">nom</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">nom</span><span class="p">.</span><span class="nx">trim</span><span class="p">().</span><span class="nx">equals</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w">      </span><span class="nx">erreurs</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s2">&quot;nomvide&quot;</span><span class="p">,</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ActionError</span><span class="p">(</span><span class="s2">&quot;personne.formulaire.nom.vide&quot;</span><span class="p">));</span>
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="w">       </span><span class="c1">// l&#39;età deve essere un numero intero positivo</span>
 <a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">age</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">age</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="w">      </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;agevide&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;personne.formulaire.age.vide&quot;</span><span class="p">));</span>
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">age</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">age</span><span class="p">.</span><span class="nx">trim</span><span class="p">().</span><span class="nx">equals</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="w">      </span><span class="nx">erreurs</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s2">&quot;agevide&quot;</span><span class="p">,</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ActionError</span><span class="p">(</span><span class="s2">&quot;personne.formulaire.age.vide&quot;</span><span class="p">));</span>
 <a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a><span class="w">      </span><span class="c1">// age must be a positive integer</span>
-<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">age</span><span class="p">.</span><span class="na">matches</span><span class="p">(</span><span class="s">&quot;^\\s*\\d+\\s*$&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a><span class="w">        </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;ageincorrect&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;personne.formulaire.age.incorrect&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">));</span>
-<a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a><span class="w">        </span><span class="c1">// return the list of errors</span>
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a><span class="w">      </span><span class="c1">// l&#39;età deve essere un numero intero positivo</span>
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">age</span><span class="p">.</span><span class="nx">matches</span><span class="p">(</span><span class="s2">&quot;^\\s*\\d+\\s*$&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a><span class="w">        </span><span class="nx">erreurs</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s2">&quot;ageincorrect&quot;</span><span class="p">,</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ActionError</span><span class="p">(</span><span class="s2">&quot;personne.formulaire.age.incorrect&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">age</span><span class="p">));</span>
+<a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a><span class="w">        </span><span class="c1">// viene restituito l&#39;elenco degli errori</span>
 <a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a><span class="w">      </span><span class="p">}</span>
 <a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="c1">//if</span>
-<a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a><span class="w">     </span><span class="c1">// return the error list</span>
-<a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">erreurs</span><span class="p">;</span>
+<a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a><span class="w">     </span><span class="c1">// si restituisce l&#39;elenco degli errori</span>
+<a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">erreurs</span><span class="p">;</span>
 <a id="__codelineno-23-22" name="__codelineno-23-22" href="#__codelineno-23-22"></a><span class="w">  </span><span class="p">}</span>
 </code></pre></div>
-<p>Poiché i campi [name] e [age] erano vuoti, il metodo <strong>validate</strong> sopra riportato ha generato un elenco di due errori, che ha restituito al controller Struts. A causa degli errori, il controller ha quindi restituito al client la vista associata all&#x27;attributo <strong>di input</strong>. Per determinare quale vista fosse, ha utilizzato la seguente sezione del proprio file di configurazione:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="w">      </span><span class="nt">&lt;action</span>
-<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/erreurs&quot;</span>
-<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">          </span><span class="na">parameter=</span><span class="s">&quot;/vues/erreurs.personne.jsp&quot;</span>
-<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;org.apache.struts.actions.ForwardAction&quot;</span>
-<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="w">      </span><span class="nt">/&gt;</span>
+<p>Poiché i campi [nom] e [age] erano vuoti, il metodo <strong>validate</strong> sopra riportato ha generato un elenco di due errori che ha restituito al controller Struts. A causa della presenza di errori, il controller ha quindi restituito al client la vista associata all&#x27;attributo <strong>input</strong>. Per individuare di quale vista si trattasse, ha utilizzato la seguente sezione del proprio file di configurazione:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>      &lt;action
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>          path=&quot;/erreurs&quot;
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>          parameter=&quot;/vues/erreurs.personne.jsp&quot;
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>          type=&quot;org.apache.struts.actions.ForwardAction&quot;
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>      /&gt;
 </code></pre></div>
-<p>Ha quindi inviato la vista <strong>/views/errors.person.jsp</strong>. Questa vista contiene il seguente codice:</p>
+<p>Alla fine ha quindi inviato la vista <strong>/vues/erreurs.personne.jsp</strong>. Questa presenta il seguente codice:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-html.tld&quot; prefix=&quot;html&quot; %&gt;
 <a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>
 <a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
@@ -1139,10 +1141,10 @@
 <a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Il tag &lt;<strong>html:errors</strong>&gt; visualizza semplicemente l&#x27;elenco dei messaggi che gli vengono inviati dal controller Struts. Utilizza il file dei messaggi specificato dal tag &lt;<strong>message-resources</strong>&gt;:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="w">    </span><span class="nt">&lt;message-resources</span><span class="w"> </span><span class="na">parameter=</span><span class="s">&quot;ressources.personneressources&quot;</span><span class="nt">/&gt;</span>
+<p>Il tag &lt;<strong>html:errors</strong>&gt; visualizza semplicemente l&#x27;elenco dei messaggi che il controller Struts gli ha inviato. Utilizza il file dei messaggi indicato dal tag &lt;<strong>message-resources</strong>&gt;:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>    &lt;message-resources parameter=&quot;ressources.personneressources&quot;/&gt;
 </code></pre></div>
-<p>Contiene le seguenti chiavi e messaggi:</p>
+<p>In esso sono presenti le seguenti chiavi e messaggi:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>personne.formulaire.nom.vide=&lt;li&gt;Vous devez indiquer un nom&lt;/li&gt;
 <a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>personne.formulaire.age.vide=&lt;li&gt;Vous devez indiquer un age&lt;/li&gt;
 <a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>personne.formulaire.age.incorrect=&lt;li&gt;L&#39;âge [{0}] est incorrect&lt;/li&gt;
@@ -1150,45 +1152,46 @@
 <a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>errors.footer=&lt;/ul&gt;
 </code></pre></div>
 <ul>
-  <li>Il messaggio associato alla chiave<b> errors.header </b>viene scritto
+  <li>viene scritto il messaggio associato alla chiave <b>errors.header</b>
   </li>
-  <li>i messaggi associati alle varie chiavi nell&#x27;elenco <b>ActionErrors</b> ricevuto vengono scritti
+  <li>vengono scritti i messaggi associati alle diverse chiavi dell&#x27;elenco <b>ActionErrors </b>ricevuto
   </li>
-  <li>viene scritto il messaggio associato alla chiave<b> errors.footer</b>
+  <li>viene scritto il messaggio associato alla chiave <b>errors.footer</b>
   </li>
 </ul>
-<h3 id="333-test-3">3.3.3. <span style="color: #4f81bd"><strong><span style="color: #4f81bd">Test 3</span></strong></span></h3>
-<p>Utilizziamo il link [Torna al modulo] nella pagina di errore. Otteniamo la seguente pagina:</p>
+
+<h3 id="333-test-3">3.3.3. <span style="color: #4f81bd">Test 3</span></h3>
+<p>Utilizziamo il link [Retour au formulaire] dalla pagina degli errori. Otteniamo la seguente pagina:</p>
 <p><img src="images/100000000000018F000000FF8F761758.png" width="399" height="255" style="width:10.555cm;height:6.747cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018F000000FF8F761758.png" /></p>
 <p>Spiegazioni:</p>
 <ul>
-  <li>Il link [Torna al modulo] ha il seguente codice HTML:
+  <li>il link [Retour au formulaire] ha il seguente codice HTML:
   </li>
 </ul>
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>    <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;/strutspersonne/formulaire.do&quot;</span><span class="p">&gt;</span>Retour au formulaire<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Il controller Struts ha utilizzato la seguente sezione dal proprio file di configurazione:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="w">      </span><span class="nt">&lt;action</span>
-<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/formulaire&quot;</span>
-<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">          </span><span class="na">parameter=</span><span class="s">&quot;/vues/formulaire.personne.jsp&quot;</span>
-<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;org.apache.struts.actions.ForwardAction&quot;</span>
-<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="w">      </span><span class="nt">/&gt;</span>
+<p>Il controller Struts ha utilizzato la seguente sezione del proprio file di configurazione:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>      &lt;action
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>          path=&quot;/formulaire&quot;
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>          parameter=&quot;/vues/formulaire.personne.jsp&quot;
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>          type=&quot;org.apache.struts.actions.ForwardAction&quot;
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>      /&gt;
 </code></pre></div>
-<p>Ha quindi restituito la vista <strong>/views/form.person.jsp</strong>.</p>
-<h3 id="334-test-4">3.3.4. <span style="color: #4f81bd">Test 4</span></h3>
-<p>Compiliamo il seguente modulo e poi facciamo clic sul pulsante [Invia]:</p>
-<p><img src="images/10000000000001B40000010460802617.png" width="436" height="260" style="width:11.534cm;height:6.877cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B40000010460802617.png" /></p>
+<p>Ha quindi restituito la vista <strong>/viste/formulaire.personne.jsp</strong>.</p>
+<h3 id="334-test-4">3.3.4. <span style="color: #4f81bd"><strong>Test 4</strong></span></h3>
+<p>Compiliamo il seguente modulo, quindi utilizziamo il pulsante [Envoyer]:</p>
+<p><img src="images/10000000000001B40000010460802617.png" width="436" height="260" style="width:11.534cm;height:6.879cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B40000010460802617.png" /></p>
 <p>Otteniamo la seguente risposta:</p>
 <p><img src="images/10000000000001ED000000CE70C8F9E5.png" width="493" height="206" style="width:13.042cm;height:5.45cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001ED000000CE70C8F9E5.png" /></p>
-<p>Spiegazioni: sono le stesse del Test 2.</p>
+<p>Spiegazioni: sono le stesse del test n. 2.</p>
 <h3 id="335-test-5">3.3.5. <span style="color: #4f81bd">Test 5</span></h3>
-<p>Clicchiamo sul link [Torna al modulo] in alto. Vediamo la pagina seguente:</p>
+<p>Utilizziamo il link [Retour au formulaire] riportato sopra. Otteniamo la seguente pagina:</p>
 <p><img src="images/10000000000001A4000001077BFEB07F.png" width="420" height="263" style="width:11.111cm;height:6.959cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A4000001077BFEB07F.png" /></p>
-<p>Notiamo che il modulo si trova nello stesso stato di quando lo abbiamo inviato.</p>
-<p><strong>Spiegazioni</strong>: sono le stesse del Test n. 3, con alcune informazioni aggiuntive:</p>
+<p>Notiamo che il modulo appare esattamente come lo avevamo inviato.</p>
+<p><strong>Spiegazioni</strong>: sono quelle del test n. 3 con un&#x27;ulteriore informazione:</p>
 <ul>
-  <li>Il modulo HTML visualizzato presenta i seguenti tag:
+  <li>il modulo HTML visualizzato presenta i seguenti tag:
   </li>
 </ul>
 
@@ -1206,85 +1209,85 @@
 </code></pre></div>
 <p>I tag &lt;<strong>html:text</strong>&gt; hanno due funzioni:</p>
 <ul>
-  <li>Quando si inviano i valori del modulo dal client al server, i valori dei campi di input del modulo vengono assegnati ai campi con lo stesso nome nell&#x27;oggetto <b>FormBean</b>
+  <li>quando i valori del modulo vengono inviati dal client al server, i valori dei campi di immissione del modulo vengono assegnati ai campi con lo stesso nome dell’oggetto <b>FormulaireBean</b>
   </li>
-  <li>quando il server invia al client il codice HTML del modulo da visualizzare, gli attributi <b>value </b>dei campi di input associati ai tag &lt;<b>html:text</b>&gt; vengono inizializzati con i valori dei campi con lo stesso nome nell&#x27;oggetto <b>FormBean</b>.
+  <li>quando il server invia al client il codice HTML del modulo da visualizzare, gli attributi <b>value </b>dei campi di immissione associati ai tag &lt;<b>html:text</b>&gt; vengono inizializzati con i valori dei campi con lo stesso nome dell&#x27;oggetto <b>FormulaireBean</b>.
   </li>
 </ul>
 
-<p>Qui abbiamo due diverse interazioni client-server:</p>
+<p>Si tratta in questo caso di due diversi scambi client-server:</p>
 <ul>
-  <li>Nella prima, l&#x27;utente ha compilato il modulo e lo ha inviato al server
+  <li>nel primo, l’utente ha compilato il modulo e lo ha inviato al server
   </li>
-  <li>nella seconda, l&#x27;utente ha cliccato sul link [Torna al modulo] per tornare al modulo.
+  <li>nel secondo, l&#x27;utente ha utilizzato il link [Retour au formulaire] per tornare al modulo.
   </li>
 </ul>
 
-<p>L&#x27;unico modo per far sì che il modulo venga visualizzato nuovamente con i valori originali nella seconda interazione è che tali valori siano memorizzati nella sessione del client. Questo è ciò che è stato specificato nella sezione relativa alla configurazione dell&#x27;azione <strong>/main</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="w">      </span><span class="nt">&lt;action</span>
-<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/main&quot;</span>
-<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">          </span><span class="na">name=</span><span class="s">&quot;frmPersonne&quot;</span>
-<a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="w">            </span><span class="na">scope=</span><span class="s">&quot;session&quot;</span>
-<a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="w">            </span><span class="na">validate=</span><span class="s">&quot;true&quot;</span>
-<a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a><span class="w">            </span><span class="na">input=</span><span class="s">&quot;/erreurs.do&quot;</span>
-<a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="w">          </span><span class="na">parameter=</span><span class="s">&quot;/vues/main.html&quot;</span>
-<a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;org.apache.struts.actions.ForwardAction&quot;</span>
-<a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a><span class="w">      </span><span class="nt">/&gt;</span>
+<p>L’unico modo affinché, nel secondo scambio, il modulo possa essere visualizzato nuovamente con i suoi valori originali è che questi ultimi siano inseriti nella sessione del cliente. È quanto è stato richiesto nella sezione che configura l’azione <strong>/main</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>      &lt;action
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>          path=&quot;/main&quot;
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>          name=&quot;frmPersonne&quot;
+<a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>            scope=&quot;session&quot;
+<a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>            validate=&quot;true&quot;
+<a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>            input=&quot;/erreurs.do&quot;
+<a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a>          parameter=&quot;/vues/main.html&quot;
+<a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a>          type=&quot;org.apache.struts.actions.ForwardAction&quot;
+<a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a>      /&gt;
 </code></pre></div>
-<p>Se avessimo impostato <strong>scope=&quot;request&quot;</strong>, i dati del modulo non sarebbero stati memorizzati nella sessione e non avremmo potuto recuperarne i valori nel secondo scambio.</p>
+<p>Se avessimo impostato <strong>scope=&quot;request&quot;</strong>, i dati del modulo non sarebbero stati memorizzati nella sessione e non avremmo quindi potuto recuperarne i valori nel secondo scambio.</p>
 <h3 id="336-test-6">3.3.6. <span style="color: #4f81bd">Test 6</span></h3>
-<p>Torniamo al modulo e inseriamo questa volta dei dati validi:</p>
-<p><img src="images/10000000000001B900000103005B3195.png" width="441" height="259" style="width:11.666cm;height:6.851cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B900000103005B3195.png" /></p>
-<p>Inviare il modulo. Otteniamo il seguente risultato:</p>
+<p>Torniamo al modulo per inserire questa volta dei dati validi:</p>
+<p><img src="images/10000000000001B900000103005B3195.png" width="441" height="259" style="width:11.666cm;height:6.853cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B900000103005B3195.png" /></p>
+<p>Confermiamo il modulo. Otteniamo il seguente risultato:</p>
 <p><img src="images/10000000000001EE0000008A4B09457B.png" width="494" height="138" style="width:13.069cm;height:3.651cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001EE0000008A4B09457B.png" /></p>
 <p><strong>Spiegazioni</strong>:</p>
 <ul>
-  <li>Poiché il pulsante [Invia] invia i valori del modulo all&#x27;URL <b>/strutspersonne/main.do</b>, valgono le stesse spiegazioni del Test 2 fino a quando il controller Struts riceve il risultato <b>ActionErrors </b>dal metodo <b>validate </b>di <b>FormBean</b>. Ma in questo caso, l&#x27;elenco è vuoto. Il controller utilizza quindi una nuova parte della configurazione dell&#x27;azione <b>/main</b>:
+  <li>poiché il pulsante [Envoyer] invia i valori del modulo a URL <b>/strutspersonne/main.do</b>, si ritrovano le stesse spiegazioni del test n. 2 fino al ritorno al controller Struts del risultato <b>ActionErrors </b>del metodo <b>validate </b>di <b>FormulaireBean</b>. Ma in questo caso l’elenco è vuoto. Il controller utilizza quindi una nuova parte della configurazione dell’azione <b>/main</b>:
   </li>
 </ul>
 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="w">      </span><span class="nt">&lt;action</span>
-<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/main&quot;</span>
-<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="w">          </span><span class="na">name=</span><span class="s">&quot;frmPersonne&quot;</span>
-<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="w">            </span><span class="na">scope=</span><span class="s">&quot;session&quot;</span>
-<a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="w">            </span><span class="na">validate=</span><span class="s">&quot;true&quot;</span>
-<a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="w">            </span><span class="na">input=</span><span class="s">&quot;/erreurs.do&quot;</span>
-<a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="w">          </span><span class="na">parameter=</span><span class="s">&quot;/vues/main.html&quot;</span>
-<a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;org.apache.struts.actions.ForwardAction&quot;</span>
-<a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a><span class="w">      </span><span class="nt">/&gt;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>      &lt;action
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>          path=&quot;/main&quot;
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>          name=&quot;frmPersonne&quot;
+<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a>            scope=&quot;session&quot;
+<a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a>            validate=&quot;true&quot;
+<a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a>            input=&quot;/erreurs.do&quot;
+<a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a>          parameter=&quot;/vues/main.html&quot;
+<a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a>          type=&quot;org.apache.struts.actions.ForwardAction&quot;
+<a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a>      /&gt;
 </code></pre></div>
-<p>Il controller Struts crea, se necessario, un oggetto del tipo specificato dall&#x27;attributo <strong>type.</strong>  Viene eseguito il metodo <strong>execute</strong> di questa classe, che deve restituire un oggetto <strong>ActionForward</strong> indicando la vista che il controller deve inviare come risposta al client. In questo caso, l&#x27;attributo <strong>type</strong> fa riferimento alla classe predefinita <strong>ForwardAction</strong>. Il metodo <strong>execute</strong> di questa classe non fa nulla e restituisce semplicemente un oggetto <strong>ActionForward</strong> che punta alla vista definita dall&#x27;attributo <strong>parameter</strong>, in questo caso la vista <strong>/vues/main.html</strong>. Questa è infatti la vista  che il controller ha restituito.</p>
+<p>Il controller Struts crea, se necessario, un oggetto del tipo specificato dall&#x27;attributo <strong><code>type</code>.</strong> Il metodo <strong><code>execute</code></strong> di questa classe viene eseguito e deve restituire un oggetto di tipo <code>**ActionForward</code><strong> che indica la vista che il controller deve inviare come risposta al client. In questo caso l’attributo </strong>type<strong> indica la classe predefinita </strong>ForwardAction<strong>. Il metodo </strong><code>execute</code><strong> di questa classe non esegue alcuna operazione e si limita a restituire un oggetto <code>**ActionForward</code></strong> che punta alla vista definita dall’attributo <strong><code>parameter</code></strong>, in questo caso la vista <code>**/vues/main.html**</code>. Si tratta effettivamente della vista che il controller ha restituito.</p>
 <h3 id="337-test-7">3.3.7. <span style="color: #4f81bd">Test 7</span></h3>
-<p>Richiediamo nuovamente la vista <strong>/form.do</strong>:</p>
-<p><img src="images/10000000000001B900000103005B3195.png" width="441" height="259" style="width:11.666cm;height:6.851cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B900000103005B3195.png" /></p>
-<p>Vediamo il modulo esattamente come lo abbiamo inviato. La spiegazione è già stata fornita. Tramite la configurazione (scope=&quot;session&quot;), abbiamo specificato che il modulo deve rimanere nella sessione. I suoi valori vengono quindi conservati durante gli scambi client-server.</p>
-<p>Abbiamo quasi finito. Dobbiamo ancora creare un&#x27;azione adeguata per quando i dati del modulo sono validi. Per ora, abbiamo utilizzato l&#x27;azione predefinita <strong>ForwardAction</strong> per semplificare la nostra dimostrazione.</p>
-<h2 id="34-nuova-configurazione-per-lazione-main">3.4. <span style="color: #4f81bd">Nuova configurazione per l&#x27;azione /main</span></h2>
-<p>Non modifichiamo il file di configurazione <strong>struts-config.xml</strong> attuale, tranne che per modificare la sua sezione <strong>/main</strong> come segue:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="w">      </span><span class="nt">&lt;action</span>
-<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/main&quot;</span>
-<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">          </span><span class="na">name=</span><span class="s">&quot;frmPersonne&quot;</span>
-<a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="w">            </span><span class="na">scope=</span><span class="s">&quot;session&quot;</span>
-<a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="w">            </span><span class="na">validate=</span><span class="s">&quot;true&quot;</span>
-<a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="w">            </span><span class="na">input=</span><span class="s">&quot;/erreurs.do&quot;</span>
-<a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;istia.st.struts.personne.FormulaireAction&quot;</span>
-<a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a><span class="w">      </span><span class="nt">&gt;</span>
-<a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a><span class="w">            </span><span class="nt">&lt;forward</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;reponse&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/reponse.do&quot;</span><span class="nt">/&gt;</span>
-<a id="__codelineno-33-10" name="__codelineno-33-10" href="#__codelineno-33-10"></a><span class="w">        </span><span class="nt">&lt;/action&gt;</span>
+<p>Richiediamo nuovamente la vista <strong>/formulaire.do</strong>:</p>
+<p><img src="images/10000000000001B900000103005B3195.png" width="441" height="259" style="width:11.666cm;height:6.853cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B900000103005B3195.png" /></p>
+<p>Si ritrova il modulo così come è stato convalidato. La spiegazione è già stata fornita. Tramite la configurazione (scope=&quot;session&quot;) è stato richiesto che il modulo rimanga nella sessione. I suoi valori vengono quindi conservati durante gli scambi client-server.</p>
+<p>Abbiamo quasi finito. Resta da creare un&#x27;azione vera e propria nel caso in cui i dati del modulo siano validi. Per ora, abbiamo utilizzato l&#x27;azione predefinita <strong>ForwardAction</strong> per semplificare la nostra dimostrazione.</p>
+<h2 id="34-nuova-configurazione-dellazione-main">3.4. <span style="color: #4f81bd">Nuova configurazione dell’azione /main</span></h2>
+<p>Non modifichiamo l’attuale file di configurazione <strong>struts-config.xml,</strong> se non per modificare la sua sezione <strong>/main</strong> come segue:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>      &lt;action
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>          path=&quot;/main&quot;
+<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>          name=&quot;frmPersonne&quot;
+<a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>            scope=&quot;session&quot;
+<a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>            validate=&quot;true&quot;
+<a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a>            input=&quot;/erreurs.do&quot;
+<a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a>          type=&quot;istia.st.struts.personne.FormulaireAction&quot;
+<a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a>      &gt;
+<a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a>            &lt;forward name=&quot;reponse&quot; path=&quot;/reponse.do&quot;/&gt;
+<a id="__codelineno-33-10" name="__codelineno-33-10" href="#__codelineno-33-10"></a>        &lt;/action&gt;
 </code></pre></div>
-<p>L&#x27;attributo type ora fa riferimento a un&#x27;altra classe chiamata <strong>FormAction</strong>, che dovremo implementare. È il metodo <strong>execute</strong> di questa classe che verrà chiamato se i dati nel modulo <strong>frmPersonne</strong> sono validi. Abbiamo specificato che il metodo <strong>execute</strong> esegue il proprio compito e restituisce un oggetto <strong>ActionForward</strong> che indica la vista che il controller deve rinviare al client. Spesso esistono diverse viste possibili a seconda del risultato dell&#x27;elaborazione del modulo. L&#x27;elenco delle viste possibili è specificato all&#x27;interno dei tag &lt;<strong>forward</strong>&gt; inclusi nel tag &lt;<strong>action</strong>&gt;. La sintassi di tale tag è la seguente:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="w">            </span><span class="nt">&lt;forward</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;clé&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/vue&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<p>L&#x27;attributo type ora indica un&#x27;altra classe denominata <strong>FormulaireAction</strong> che dovremo creare. È il metodo <strong>execute</strong> di questa classe che verrà eseguito se i dati del modulo <strong>frmPersonne</strong> sono validi. Abbiamo specificato che il metodo <code>**execute</code><strong> esegue le operazioni necessarie e restituisce un oggetto di tipo <code>**ActionForward</code></strong> che indica la vista che il controller deve restituire al client. Spesso sono disponibili diverse viste a seconda del risultato dell’elaborazione del modulo. L’elenco delle diverse viste possibili è riportato nei tag &lt;<strong>forward</strong>&gt; inclusi nel tag &lt;<strong>action</strong>&gt;. La sintassi di tale tag è la seguente:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>            &lt;forward name=&quot;clé&quot; path=&quot;/vue&quot; /&gt;
 </code></pre></div>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>chiave
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>clé
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">qualsiasi nome che identifichi in modo univoco una vista</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>vista
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">nome qualsiasi che identifichi in modo univoco una vista</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>vue
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">URL della vista associata alla chiave</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">URL della vista associata alla chiave</div></td></tr></table>
 
-<h2 id="35-la-classe-formaction">3.5. <span style="color: #4f81bd">La classe FormAction</span></h2>
-<p>La scrittura della classe <strong>FormAction</strong> consiste essenzialmente nella scrittura del suo metodo <strong>execute</strong>:</p>
+<h2 id="35-la-classe-formulaireaction">3.5. <span style="color: #4f81bd">La classe FormulaireAction</span></h2>
+<p>La definizione della classe <strong>FormulaireAction</strong> consiste essenzialmente nella definizione del suo metodo <strong>execute</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">istia.st.struts.personne</span><span class="p">;</span>
 <a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>
 <a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.struts.action.Action</span><span class="p">;</span>
@@ -1302,50 +1305,50 @@
 <a id="__codelineno-37-15" name="__codelineno-37-15" href="#__codelineno-37-15"></a><span class="w">                               </span><span class="n">HttpServletRequest</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">HttpServletResponse</span><span class="w"> </span><span class="n">response</span><span class="p">)</span>
 <a id="__codelineno-37-16" name="__codelineno-37-16" href="#__codelineno-37-16"></a><span class="w">                                         </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="p">,</span><span class="n">ServletException</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-37-17" name="__codelineno-37-17" href="#__codelineno-37-17"></a>
-<a id="__codelineno-37-18" name="__codelineno-37-18" href="#__codelineno-37-18"></a><span class="w">     </span><span class="c1">// we have a valid form, otherwise we wouldn&#39;t have got here</span>
+<a id="__codelineno-37-18" name="__codelineno-37-18" href="#__codelineno-37-18"></a><span class="w">     </span><span class="c1">// il modulo è valido, altrimenti non saremmo arrivati a questo punto</span>
 <a id="__codelineno-37-19" name="__codelineno-37-19" href="#__codelineno-37-19"></a><span class="w">    </span><span class="n">FormulaireBean</span><span class="w"> </span><span class="n">formulaire</span><span class="o">=</span><span class="p">(</span><span class="n">FormulaireBean</span><span class="p">)</span><span class="n">form</span><span class="p">;</span>
 <a id="__codelineno-37-20" name="__codelineno-37-20" href="#__codelineno-37-20"></a><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="na">setAttribute</span><span class="p">(</span><span class="s">&quot;nom&quot;</span><span class="p">,</span><span class="n">formulaire</span><span class="p">.</span><span class="na">getNom</span><span class="p">());</span>
 <a id="__codelineno-37-21" name="__codelineno-37-21" href="#__codelineno-37-21"></a><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="na">setAttribute</span><span class="p">(</span><span class="s">&quot;age&quot;</span><span class="p">,</span><span class="n">formulaire</span><span class="p">.</span><span class="na">getAge</span><span class="p">());</span>
 <a id="__codelineno-37-22" name="__codelineno-37-22" href="#__codelineno-37-22"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">mapping</span><span class="p">.</span><span class="na">findForward</span><span class="p">(</span><span class="s">&quot;reponse&quot;</span><span class="p">);</span>
-<a id="__codelineno-37-23" name="__codelineno-37-23" href="#__codelineno-37-23"></a><span class="w">  </span><span class="p">}</span><span class="c1">//execute</span>
+<a id="__codelineno-37-23" name="__codelineno-37-23" href="#__codelineno-37-23"></a><span class="w">  </span><span class="p">}</span><span class="c1">//esegue</span>
 <a id="__codelineno-37-24" name="__codelineno-37-24" href="#__codelineno-37-24"></a><span class="p">}</span>
 </code></pre></div>
-<p>Il metodo <strong>execute</strong> accetta quattro parametri:</p>
-<ol start="5">
-  <li><b>ActionMapping mapping</b>: un oggetto &quot;immagine&quot; che rappresenta la configurazione dell&#x27;azione attualmente in esecuzione; in questo caso, un&#x27;immagine con la seguente configurazione:
-  </li>
-</ol>
-
-<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="w">      </span><span class="nt">&lt;action</span>
-<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/main&quot;</span>
-<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="w">          </span><span class="na">name=</span><span class="s">&quot;frmPersonne&quot;</span>
-<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="w">            </span><span class="na">validate=</span><span class="s">&quot;true&quot;</span>
-<a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a><span class="w">            </span><span class="na">input=</span><span class="s">&quot;/erreurs.do&quot;</span>
-<a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;istia.st.struts.personne.FormulaireAction&quot;</span>
-<a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a><span class="w">      </span><span class="nt">&gt;</span>
-<a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a><span class="w">            </span><span class="nt">&lt;forward</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;reponse&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/reponse.do&quot;</span><span class="nt">/&gt;</span>
-<a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a><span class="w">        </span><span class="nt">&lt;/action&gt;</span>
-</code></pre></div>
-<p>Pertanto, l&#x27;azione ha accesso alle chiavi associate alle viste che possono essere restituite al client al termine dell&#x27;azione. Il metodo <strong>execute</strong> deve restituire una di queste chiavi.</p>
+<p>Il metodo <strong><code>execute</code></strong> accetta quattro parametri:</p>
 <ol>
-  <li><b>ActionForm form</b>: l&#x27;oggetto bean contenente i valori del modulo utilizzati dall&#x27;azione corrente. In questo caso, si tratta dell&#x27;oggetto <b>frmPersonne </b>di tipo <b>FormBean</b>. L&#x27;azione ha quindi accesso ai valori del modulo.
-  </li>
-  <li><b>HttpServletRequest request</b>: la richiesta del client, che potrebbe essere stata arricchita da vari servlet. L&#x27;azione ha quindi accesso a tutti i parametri della richiesta iniziale (request.getParameter) e a tutti gli attributi aggiunti a tale richiesta iniziale (request.getAttribute). Nel nostro esempio, il metodo <b>execute </b>arricchisce la richiesta aggiungendo il nome e l&#x27;età. Ciò è del tutto superfluo in questo caso, poiché questi due valori sono già presenti, ma come parametri anziché come attributi. Il codice è riportato qui a scopo illustrativo.
-  </li>
-  <li><b>HttpServletResponse response</b>: la risposta che verrà inviata al client. L&#x27;azione potrebbe arricchire questa risposta. In questo caso, non lo fa.
+  <li><b>Mappatura ActionMapping</b>: un oggetto &quot;immagine&quot; della configurazione dell&#x27;azione in corso di esecuzione, quindi in questo caso un&#x27;immagine della seguente configurazione:
   </li>
 </ol>
 
-<p>Qui abbiamo a che fare con un caso speciale. Il metodo <strong>execute</strong> non ha praticamente nulla da fare. Deve semplicemente indicare che la vista successiva è <strong>/reponse.do</strong> e specificare nella richiesta che questa vista riceverà le informazioni relative al <strong>nome</strong> e <strong>all&#x27;età</strong> necessarie per la visualizzazione. Lo fa utilizzando il metodo <strong>findForward</strong> della classe <strong>ActionMapping</strong>, che accetta come parametro una delle chiavi presenti nei tag <strong>forward</strong> della configurazione dell&#x27;azione. Qui c&#x27;è un solo tag di questo tipo:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="w">            </span><span class="nt">&lt;forward</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;reponse&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/reponse.do&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>      &lt;action
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>          path=&quot;/main&quot;
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>          name=&quot;frmPersonne&quot;
+<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a>            validate=&quot;true&quot;
+<a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a>            input=&quot;/erreurs.do&quot;
+<a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a>          type=&quot;istia.st.struts.personne.FormulaireAction&quot;
+<a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a>      &gt;
+<a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a>            &lt;forward name=&quot;reponse&quot; path=&quot;/reponse.do&quot;/&gt;
+<a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a>        &lt;/action&gt;
 </code></pre></div>
-<p>Il nostro metodo restituisce quindi un <strong>ActionForward</strong> con &quot;<strong>response</strong>&quot; come chiave per indicare che deve essere inviata la vista <strong>/response.do</strong>.</p>
-<h2 id="36-test-di-formaction">3.6. <span style="color: #4f81bd">Test di FormAction</span></h2>
+<p>In questo modo l&#x27;azione ha accesso alle chiavi associate alle viste che possono essere restituite al client al termine dell&#x27;azione. Il metodo <strong><code>execute</code></strong> dovrà restituire una di queste chiavi.</p>
+<ol>
+  <li><b>ActionForm form</b>: l’oggetto bean in cui si trovano i valori del modulo utilizzato dall’azione in corso. In questo caso, si tratta dell’oggetto <b>frmPersonne </b>di tipo <b>FormulaireBean</b>. In questo modo l’azione ha accesso ai valori del modulo.
+  </li>
+  <li><b>HttpServletRequest request</b>: la richiesta del client che può essere stata arricchita da diversi servlet. L’azione ha quindi a disposizione tutti i parametri della richiesta iniziale (request.getParameter) nonché tutti gli attributi aggiunti a tale richiesta iniziale (request.getAttribute). Nel nostro esempio, il metodo <b>`execute` </b>arricchisce la richiesta aggiungendovi il nome e l&#x27;età. Ciò è del tutto superfluo in questo caso, poiché questi due valori sono già presenti, ma come parametri e non come attributi. Il codice è riportato qui a titolo di esempio.
+  </li>
+  <li><b>HttpServletResponse response</b>: la risposta che verrà inviata al client. L’azione potrebbe arricchire questa risposta. In questo caso non lo fa.
+  </li>
+</ol>
+
+<p>In questo caso ci troviamo di fronte a una situazione particolare. Il metodo <strong><code>execute</code></strong> non ha praticamente nulla da fare. Deve semplicemente indicare che la vista successiva è la vista <code>**/reponse.do</code><strong> e specificare nella richiesta che tale vista riceverà le informazioni </strong>relative al nome<strong> e </strong>all’età<strong> che deve visualizzare. Lo fa tramite il metodo </strong>findForward<strong> della classe </strong>ActionMapping<strong>, che accetta come parametro una delle chiavi presenti nei tag </strong>forward** della configurazione dell’azione. In questo caso, c’è un solo tag di questo tipo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>            &lt;forward name=&quot;reponse&quot; path=&quot;/reponse.do&quot;/&gt;
+</code></pre></div>
+<p>Il nostro metodo execute restituisce quindi un <strong>ActionForward</strong> con la chiave «<strong>reponse</strong>» per indicare che deve essere inviata la vista <strong>/reponse.do</strong>.</p>
+<h2 id="36-test-di-formulaireaction">3.6. <span style="color: #4f81bd">Test di FormulaireAction</span></h2>
 <p>Compiliamo la classe precedente con JBuilder e inseriamo il file .class generato in <strong>WEB-INF/classes</strong>:</p>
 <p><img src="images/100000000000020D0000006DFF504235.png" width="525" height="109" style="width:13.889cm;height:2.884cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000020D0000006DFF504235.png" /></p>
 <p>Modifichiamo la vista <strong>/vues/reponse.personne.jsp</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="err">&lt;</span>%
-<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>    // on récupère les données nom, age
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>     // si recuperano i dati nome, età
 <a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>  String nom=(String)request.getAttribute(&quot;nom&quot;);
 <a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>  String age=(String)request.getAttribute(&quot;age&quot;); 
 <a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>%&gt;
@@ -1373,46 +1376,46 @@
 <a id="__codelineno-40-27" name="__codelineno-40-27" href="#__codelineno-40-27"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <a id="__codelineno-40-28" name="__codelineno-40-28" href="#__codelineno-40-28"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>La vista recupera le informazioni <strong>relative al nome</strong> e <strong>all&#x27;età</strong> dagli attributi della richiesta che riceve. Richiediamo il modulo all&#x27;URL <strong>http://localhost:8080/strutspersonne/formulaire.do</strong> e poi lo compiliamo:</p>
-<p><img src="images/10000000000001A300000105E44C3940.png" width="419" height="261" style="width:11.084cm;height:6.904cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A300000105E44C3940.png" /></p>
-<p>Facciamo clic sul pulsante [Invia] e riceviamo la seguente risposta:</p>
-<p><img src="images/10000000000001F0000000E3FE661326.png" width="496" height="227" style="width:13.122cm;height:6.004cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F0000000E3FE661326.png" /></p>
+<p>La vista recupera le informazioni <strong>relative al nome</strong> e <strong>all&#x27;età</strong> dagli attributi della richiesta che riceve. Richiediamo il modulo a URL <strong>http://localhost:8080/strutspersonne/formulaire.do</strong> e lo compiliamo:</p>
+<p><img src="images/10000000000001A300000105E44C3940.png" width="419" height="261" style="width:11.084cm;height:6.906cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A300000105E44C3940.png" /></p>
+<p>Utilizziamo il pulsante [Envoyer] e otteniamo la seguente risposta:</p>
+<p><img src="images/10000000000001F0000000E3FE661326.png" width="496" height="227" style="width:13.122cm;height:6.006cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F0000000E3FE661326.png" /></p>
 <p><strong>Spiegazioni</strong>:</p>
 <ul>
-  <li>Per l&#x27;inizio del processo faremo riferimento alla spiegazione fornita per il Test n. 2. Rivediamo la configurazione dell&#x27;azione <b>/main</b>:
+  <li>Per l&#x27;inizio del processo, riprenderemo la spiegazione fornita per il test n. 2. Ricordiamo la configurazione dell&#x27;azione <b>/main</b>:
   </li>
 </ul>
 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="w">      </span><span class="nt">&lt;action</span>
-<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/main&quot;</span>
-<a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="w">          </span><span class="na">name=</span><span class="s">&quot;frmPersonne&quot;</span>
-<a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a><span class="w">            </span><span class="na">scope=</span><span class="s">&quot;session&quot;</span>
-<a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a><span class="w">            </span><span class="na">validate=</span><span class="s">&quot;true&quot;</span>
-<a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a><span class="w">            </span><span class="na">input=</span><span class="s">&quot;/erreurs.do&quot;</span>
-<a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;istia.st.struts.personne.FormulaireAction&quot;</span>
-<a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a><span class="w">      </span><span class="nt">&gt;</span>
-<a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a><span class="w">            </span><span class="nt">&lt;forward</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;reponse&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/reponse.do&quot;</span><span class="nt">/&gt;</span>
-<a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a><span class="w">        </span><span class="nt">&lt;/action&gt;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>      &lt;action
+<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>          path=&quot;/main&quot;
+<a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>          name=&quot;frmPersonne&quot;
+<a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>            scope=&quot;session&quot;
+<a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>            validate=&quot;true&quot;
+<a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a>            input=&quot;/erreurs.do&quot;
+<a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a>          type=&quot;istia.st.struts.personne.FormulaireAction&quot;
+<a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a>      &gt;
+<a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a>            &lt;forward name=&quot;reponse&quot; path=&quot;/reponse.do&quot;/&gt;
+<a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a>        &lt;/action&gt;
 </code></pre></div>
 <ul>
-  <li>Dopo che il modulo è stato inviato al controller all&#x27;URL <b>/main.do</b>, il controller ha creato o riutilizzato un oggetto <b>frmPersonne </b>di tipo <b>FormBean </b>e lo ha popolato con i valori del modulo
+  <li>dopo l&#x27;invio del modulo al controllore all&#x27;indirizzo URL <b>/main.do</b>, quest&#x27;ultimo ha creato o riutilizzato un oggetto <b>frmPersonne </b>di tipo <b>FormulaireBean </b>e vi ha inserito i valori del modulo
   </li>
-  <li>È stato chiamato il metodo <b>validate </b>dell&#x27;oggetto <b>frmPersonne</b>. Poiché i dati erano validi, il metodo <b>validate </b>ha restituito una lista <b>ActionErrors</b> vuota.
+  <li>è stato chiamato il metodo <b>validate </b>dell’oggetto <b>frmPersonne</b>. Poiché i dati erano validi, il metodo <b>validate </b>ha restituito un elenco <b>ActionErrors </b>vuoto.
   </li>
-  <li>È stato creato o riciclato un oggetto <b>FormAction </b>e ne è stato chiamato il metodo <b>execute</b>. Questo metodo ha restituito un oggetto <b>ActionForward </b>con la chiave &quot;<b>reponse</b>&quot;<b>.</b>
+  <li>È stato creato o riciclato un oggetto <b>FormulaireAction </b>e ne è stato chiamato il metodo <b>`execute`</b>. Quest’ultimo ha restituito un oggetto <b>ActionForward </b>con la chiave &quot;<b>reponse</b>&quot;<b>.</b>
   </li>
-  <li>Il controller ha quindi inviato la vista associata alla chiave &quot;<b>reponse&quot;</b>, ovvero <b>/reponse.do, </b>e quindi <b>/vues/reponse.personne.jsp</b>.
+  <li>Il controller ha quindi inviato la vista associata alla chiave <b>&quot;reponse</b>&quot;, c.a.d. <b>/reponse.do </b>e quindi <b>/vues/reponse.personne.jsp</b>.
   </li>
-  <li>La vista <b>reponse.personne.jsp </b>è stata visualizzata con i valori impostati nella richiesta dal metodo <b>execute </b>dell&#x27;oggetto <b>FormAction</b>.
+  <li>La vista <b>reponse.personne.jsp </b>è stata visualizzata con i valori inseriti nella richiesta dal metodo <b>execute </b>dell’oggetto <b>FormulaireAction</b>.
   </li>
 </ul>
 
 <h2 id="37-conclusione">3.7. <span style="color: #4f81bd">Conclusione</span></h2>
-<p>Abbiamo realizzato un&#x27;applicazione completa ma semplice. Quando la si implementa concretamente con Struts, Tomcat e JBuilder, le possibilità di commettere errori sono numerose, in particolare nei file di configurazione XML dell&#x27;applicazione. A prima vista, potrebbe sembrare più semplice realizzare questa applicazione senza Struts, utilizzando un servlet e pagine JSP. Per i principianti, questo è probabilmente vero. Con l&#x27;esperienza, tuttavia, diventa più facile sviluppare con Struts. Molte aziende impongono la metodologia Struts per lo sviluppo web per i seguenti motivi:</p>
+<p>Abbiamo realizzato un&#x27;applicazione completa ma semplice. Quando la si implementa realmente con Struts, Tomcat e JBuilder, le possibilità di commettere errori sono numerose, in particolare nei file di configurazione dell&#x27;applicazione XML. A prima vista, potrebbe sembrare più semplice realizzare questa applicazione senza Struts, utilizzando un servlet e pagine JSP. Per un principiante questo è probabilmente vero. Con l’aumentare dell’esperienza, però, diventa più semplice sviluppare con Struts. Molte aziende impongono la metodologia Struts per i propri sviluppi web per i seguenti motivi:</p>
 <ul>
-  <li>Struts aderisce al modello MVC
+  <li>Struts rispetta il modello MVC
   </li>
-  <li>Quando tutti gli sviluppatori lavorano allo stesso modo, la manutenzione dell&#x27;applicazione diventa più semplice perché dispongono di un&#x27;architettura standard.
+  <li>quando tutti gli sviluppatori lavorano allo stesso modo, la manutenzione delle applicazioni diventa più semplice perché hanno un’architettura standard.
   </li>
 </ul>
 

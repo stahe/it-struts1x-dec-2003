@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -330,14 +332,14 @@
   
   
     <li class="md-nav__item">
-      <a href="lapplicazione-strutspersonne.html" class="md-nav__link">
+      <a href="lapplicazione-struts-persona.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. L'applicazione strutspersonne
+    2. L'applicazione Struts "persona"
   
 
     
@@ -455,10 +457,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#42-scrivere-la-classe-dynaactionform-associata-al-modulo-dinamico" class="md-nav__link">
+  <a href="#42-creazione-della-classe-dynaactionform-associata-al-modulo-dinamico" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.2. Scrivere la classe DynaActionForm associata al modulo dinamico
+        4.2. Creazione della classe DynaActionForm associata al modulo dinamico
       
     </span>
   </a>
@@ -466,10 +468,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#43-la-nuova-classe-formaction" class="md-nav__link">
+  <a href="#43-la-nuova-classe-formulaireaction" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.3. La nuova classe FormAction
+        4.3. La nuova classe FormulaireAction
       
     </span>
   </a>
@@ -480,12 +482,12 @@
   <a href="#44-distribuzione-e-test-dellapplicazione-strutspersonne1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.4. Distribuzione e test dell&#x27;applicazione strutspersonne1
+        4.4. Distribuzione e test dell’applicazione strutspersonne1
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="4.4. Distribuzione e test dell&#39;applicazione strutspersonne1">
+    <nav class="md-nav" aria-label="4.4. Distribuzione e test dell’applicazione strutspersonne1">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -682,14 +684,14 @@
   
   
     <li class="md-nav__item">
-      <a href="lavorare-con-una-fonte-di-dati.html" class="md-nav__link">
+      <a href="sfruttamento-di-una-fonte-di-dati.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. Lavorare con una fonte di dati
+    9. Sfruttamento di una fonte di dati
   
 
     
@@ -709,14 +711,14 @@
   
   
     <li class="md-nav__item">
-      <a href="appendici.html" class="md-nav__link">
+      <a href="allegati.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    10. Appendici
+    10. Allegati
   
 
     
@@ -748,15 +750,15 @@
 
 <h1 id="4-utilizzo-di-moduli-dinamici">4. <span style="color: #365f91">Utilizzo di moduli dinamici</span></h1>
 <h2 id="41-dichiarazione-del-modulo-dinamico">4.1. <span style="color: #4f81bd">Dichiarazione del modulo dinamico</span></h2>
-<p>Abbiamo visto che Struts utilizza oggetti <strong>ActionForm</strong> per memorizzare i valori dei moduli HTML elaborati dai vari servlet dell&#x27;applicazione. Per ogni modulo della nostra applicazione, dobbiamo creare una classe derivata da <strong>ActionForm</strong>. Ciò può diventare rapidamente complicato poiché per ogni campo xx, dobbiamo scrivere due metodi: <strong>setXx</strong> e <strong>getXx</strong>. Struts offre la possibilità di utilizzare moduli </p>
+<p>Abbiamo visto che Struts utilizza oggetti <strong>ActionForm</strong> per memorizzare i valori dei moduli HTML elaborati dai vari servlet dell’applicazione. Per ogni modulo della nostra applicazione, dobbiamo creare una classe derivata da <strong>ActionForm</strong>. Ciò può diventare rapidamente piuttosto oneroso poiché per ogni campo xx dobbiamo scrivere due metodi: <strong>setXx</strong> e <strong>getXx</strong>. Struts ci offre la possibilità di utilizzare moduli </p>
 <ul>
-  <li>la cui struttura è dichiarata nel file struts-config.xml all&#x27;interno della sezione &lt;form-beans&gt;
+  <li>la cui struttura è dichiarata nel file struts-config.xml nella sezione &lt;form-beans&gt;
   </li>
-  <li>, che vengono creati dinamicamente dall’ambiente Struts in base alla struttura dichiarata
+  <li>e che vengono creati dinamicamente dall’ambiente Struts in base alla struttura dichiarata
   </li>
 </ul>
 
-<p>Pertanto, la classe utilizzata per memorizzare i valori di nome ed età nell&#x27;applicazione <strong>strutspersonne</strong> potrebbe essere definita come segue:</p>
+<p>Pertanto, la classe utilizzata per memorizzare i valori «nome» e «età» dell’applicazione <strong>strutspersonne</strong> potrebbe essere definita come segue:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>    <span class="p">&lt;</span><span class="nt">form-beans</span><span class="p">&gt;</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        <span class="p">&lt;</span><span class="nt">form-bean</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;frmPersonne&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;org.apache.struts.actions.DynaActionForm&quot;</span><span class="p">&gt;</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>            <span class="p">&lt;</span><span class="nt">form-property</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;nom&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;java.lang.String&quot;</span> <span class="na">initial</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">/&gt;</span>
@@ -764,7 +766,7 @@
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="p">&lt;/</span><span class="nt">form-bean</span><span class="p">&gt;</span>            
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="p">&lt;/</span><span class="nt">form-beans</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Per ogni campo del modulo, definiamo un tag &lt;<strong>form-property</strong>&gt; con due attributi:</p>
+<p>Per ogni campo del modulo si definisce un tag &lt;<strong>form-property</strong>&gt; con due attributi:</p>
 <ul>
   <li><b>name</b>: il nome del campo
   </li>
@@ -772,7 +774,7 @@
   </li>
 </ul>
 
-<p>Poiché i valori di un modulo inviati da un client web sono stringhe, i tipi più comunemente utilizzati sono <strong>java.lang.String</strong> per i campi a valore singolo e <strong>java.lang.String[]</strong> per i campi a valori multipli (caselle di controllo con lo stesso nome, elenchi a selezione multipla, ecc.). La classe <strong>DynactionForm</strong>, come la classe <strong>ActionForm</strong>, ha un metodo <strong>validate</strong> che non fa nulla. Per far sì che verifichi la validità dei parametri del modulo, è necessario estenderla e scrivere il metodo <strong>validate</strong> autonomamente. La dichiarazione del modulo sarà quindi la seguente:</p>
+<p>Poiché i valori di un modulo inviati da un client web sono stringhe di caratteri, i tipi più comunemente utilizzati sono <strong>java.lang.String</strong> per i campi con valore singolo e <strong>java.lang.String[]</strong> per i campi con valori multipli (caselle di controllo con lo stesso nome, elenchi a selezione multipla, ...). Sia la classe <strong>DynactionForm</strong> che la classe <strong>ActionForm</strong> dispongono di un metodo <strong><code>validate</code></strong> che non esegue alcuna operazione. Per far sì che verifichi la validità dei parametri del modulo, è necessario derivare la classe e scrivere autonomamente il metodo <strong><code>validate</code></strong>. La dichiarazione del modulo sarà quindi la seguente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>    <span class="p">&lt;</span><span class="nt">form-beans</span><span class="p">&gt;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>        <span class="p">&lt;</span><span class="nt">form-bean</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;frmPersonne&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;istia.st.struts.personne.PersonneDynaForm&quot;</span><span class="p">&gt;</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>            <span class="p">&lt;</span><span class="nt">form-property</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;nom&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;java.lang.String&quot;</span> <span class="na">initial</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">/&gt;</span>
@@ -780,73 +782,73 @@
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        <span class="p">&lt;/</span><span class="nt">form-bean</span><span class="p">&gt;</span>            
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="p">&lt;/</span><span class="nt">form-beans</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Dovremo scrivere noi stessi la classe <strong>istia.st.struts.personne.PersonneDynaForm</strong>.</p>
-<h2 id="42-scrivere-la-classe-dynaactionform-associata-al-modulo-dinamico">4.2. <span style="color: #4f81bd">Scrivere la classe DynaActionForm associata al modulo dinamico</span></h2>
-<p>In precedenza, abbiamo associato la classe <strong>istia.st.struts.personne.PersonneDynaForm</strong> al modulo (nome, età). Ora scriveremo questa classe:</p>
+<p>La classe <strong>istia.st.struts.personne.PersonneDynaForm</strong> dovrà essere creata da noi.</p>
+<h2 id="42-creazione-della-classe-dynaactionform-associata-al-modulo-dinamico">4.2. <span style="color: #4f81bd">Creazione della classe DynaActionForm associata al modulo dinamico</span></h2>
+<p>In precedenza abbiamo associato la classe <strong>istia.st.struts.personne.PersonneDynaForm</strong> al modulo (nome, età). Ora scriviamo questa classe:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">istia.st.struts.personne</span><span class="p">;</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javax.servlet.http.*</span><span class="p">;</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.struts.action.*</span><span class="p">;</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PersonneDynaForm</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">DynaActionForm</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">   </span><span class="c1">// validation</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">   </span><span class="c1">// convalida</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">ActionErrors</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="n">ActionMapping</span><span class="w"> </span><span class="n">mapping</span><span class="p">,</span><span class="w"> </span><span class="n">HttpServletRequest</span><span class="w"> </span><span class="n">request</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="c1">// error management</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="c1">// gestione degli errori</span>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="n">ActionErrors</span><span class="w"> </span><span class="n">erreurs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionErrors</span><span class="p">();</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">     </span><span class="c1">// name must be non-empty</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">     </span><span class="c1">// il nome non deve essere vuoto</span>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="p">)</span><span class="k">this</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">&quot;nom&quot;</span><span class="p">);</span>
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">nom</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">nom</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">      </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;nomvide&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;personne.formulaire.nom.vide&quot;</span><span class="p">));</span>
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">     </span><span class="c1">// age must be non-empty</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">     </span><span class="c1">// l&#39;età non deve essere vuota</span>
 <a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="p">)</span><span class="k">this</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">&quot;age&quot;</span><span class="p">);</span>
 <a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">age</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">age</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">      </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;agevide&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;personne.formulaire.age.vide&quot;</span><span class="p">));</span>
 <a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">      </span><span class="c1">// age must be a positive integer</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">      </span><span class="c1">// l&#39;età deve essere un numero intero positivo</span>
 <a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">age</span><span class="p">.</span><span class="na">matches</span><span class="p">(</span><span class="s">&quot;^\\s*\\d+\\s*$&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">        </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;ageincorrect&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;personne.formulaire.age.incorrect&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">));</span>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="w">        </span><span class="c1">// return the list of errors</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="w">        </span><span class="c1">// viene restituito l&#39;elenco degli errori</span>
 <a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="w">      </span><span class="p">}</span>
 <a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="c1">//if</span>
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">     </span><span class="c1">// return the error list</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">     </span><span class="c1">// si restituisce l&#39;elenco degli errori</span>
 <a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">erreurs</span><span class="p">;</span>
 <a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="p">}</span><span class="c1">//class</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="p">}</span><span class="c1">//classe</span>
 </code></pre></div>
-<p>È necessario tenere presente quanto segue:</p>
+<p>I punti da tenere presenti sono i seguenti:</p>
 <ul>
   <li>la classe deriva da <b>DynaActionForm</b>
   </li>
-  <li>il metodo <b>validate </b>della classe <b>DynaActionForm </b>è stato riscritto. Quando viene eseguito dal controller Struts, viene costruito l&#x27;oggetto <b>PersonneDynaForm</b>. Esso contiene un dizionario le cui chiavi sono i campi del modulo <b>name </b>e <b>age</b>, e i cui valori sono i valori di tali campi. Per accedere a un campo all&#x27;interno dei metodi <b>DynaActionForm</b>, utilizzare il metodo<b> Object get(String fieldName)</b>. Per impostare un valore per un campo, utilizzare il metodo<b> void set(String fieldName, Object value)</b>. Fare riferimento alla definizione della classe <b>DynaActionForm </b>per una descrizione completa.
+  <li>il metodo <b>validate </b>della classe <b>DynaActionForm </b>è stato riscritto. Quando viene eseguito dal controller Struts, viene creato l&#x27;oggetto <b>PersonneDynaForm</b>. Esso contiene un dizionario le cui chiavi sono i campi del modulo <b>«nome» </b>e <b>«età» </b>e i cui valori sono i valori di tali campi. Per accedere a un campo all’interno dei metodi di <b>DynaActionForm </b>si utilizza il metodo <b>Object get(String nomDuChamp)</b>. Se si desidera assegnare un valore a un campo, è possibile utilizzare il metodo <b>void set(String nomDuChamp, Object valore)</b>. Si rimanda alla definizione della classe <b>DynaActionForm </b>per una descrizione completa.
   </li>
-  <li>Una volta recuperati i valori dei campi name e age del modulo, il metodo <b>validate </b>non è diverso da quello scritto quando il modulo era associato a un oggetto <b>ActionForm</b>.
+  <li>Una volta recuperati i valori dei campi nome ed età del modulo, il metodo <b>validate </b>non differisce da quello che era stato scritto quando il modulo era associato a un oggetto <b>ActionForm</b>.
   </li>
 </ul>
 
-<h2 id="43-la-nuova-classe-formaction">4.3. <span style="color: #4f81bd">La nuova classe FormAction</span></h2>
+<h2 id="43-la-nuova-classe-formulaireaction">4.3. <span style="color: #4f81bd">La nuova classe FormulaireAction</span></h2>
 <p>Il file di configurazione definisce la seguente azione <strong>/main</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>...
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="nt">&lt;form-beans&gt;</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="nt">&lt;form-bean</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;frmPersonne&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;istia.st.struts.personne.PersonneDynaForm&quot;</span><span class="nt">&gt;</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">            </span><span class="nt">&lt;form-property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;nom&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;java.lang.String&quot;</span><span class="w"> </span><span class="na">initial=</span><span class="s">&quot;&quot;</span><span class="nt">/&gt;</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">            </span><span class="nt">&lt;form-property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;age&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;java.lang.String&quot;</span><span class="w"> </span><span class="na">initial=</span><span class="s">&quot;&quot;</span><span class="nt">/&gt;</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span><span class="nt">&lt;/form-bean&gt;</span><span class="w">            </span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">&lt;/form-beans&gt;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="p">&lt;</span><span class="nt">form-beans</span><span class="p">&gt;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        <span class="p">&lt;</span><span class="nt">form-bean</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;frmPersonne&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;istia.st.struts.personne.PersonneDynaForm&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>            <span class="p">&lt;</span><span class="nt">form-property</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;nom&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;java.lang.String&quot;</span> <span class="na">initial</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">/&gt;</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>            <span class="p">&lt;</span><span class="nt">form-property</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;age&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;java.lang.String&quot;</span> <span class="na">initial</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">/&gt;</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="p">&lt;/</span><span class="nt">form-bean</span><span class="p">&gt;</span>            
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="p">&lt;/</span><span class="nt">form-beans</span><span class="p">&gt;</span>
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>....
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">      </span><span class="nt">&lt;action</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/main&quot;</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">          </span><span class="na">name=</span><span class="s">&quot;frmPersonne&quot;</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">            </span><span class="na">scope=</span><span class="s">&quot;session&quot;</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">            </span><span class="na">validate=</span><span class="s">&quot;true&quot;</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">            </span><span class="na">input=</span><span class="s">&quot;/erreurs.do&quot;</span>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;istia.st.struts.personne.FormulaireAction&quot;</span>
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">      </span><span class="nt">&gt;</span>
-<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">            </span><span class="nt">&lt;forward</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;reponse&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/reponse.do&quot;</span><span class="nt">/&gt;</span>
-<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">        </span><span class="nt">&lt;/action&gt;</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>      <span class="p">&lt;</span><span class="nt">action</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>          <span class="na">path</span><span class="o">=</span><span class="s">&quot;/main&quot;</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>          <span class="na">name</span><span class="o">=</span><span class="s">&quot;frmPersonne&quot;</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>            <span class="na">scope</span><span class="o">=</span><span class="s">&quot;session&quot;</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>            <span class="na">validate</span><span class="o">=</span><span class="s">&quot;true&quot;</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>            <span class="na">input</span><span class="o">=</span><span class="s">&quot;/erreurs.do&quot;</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>          <span class="na">type</span><span class="o">=</span><span class="s">&quot;istia.st.struts.personne.FormulaireAction&quot;</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>      <span class="p">&gt;</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>            <span class="p">&lt;</span><span class="nt">forward</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;reponse&quot;</span> <span class="na">path</span><span class="o">=</span><span class="s">&quot;/reponse.do&quot;</span><span class="p">/&gt;</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>        <span class="p">&lt;/</span><span class="nt">action</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Questa definizione è identica a quella dell&#x27;applicazione <strong>strutspersonne</strong>. L&#x27;azione <strong>/main</strong> è implementata da un oggetto di tipo <strong>FormulaireAction</strong>. Questo oggetto riceveva i valori del modulo <strong>frmPersonne</strong> in un oggetto di tipo <strong>FormulaireBean</strong>. Ora li riceve in un oggetto di tipo <strong>PersonneDynaForm</strong>. Pertanto, la classe deve essere riscritta:</p>
+<p>Questa definizione è la stessa dell&#x27;applicazione <strong>strutspersonne</strong>. L&#x27;azione <strong>/main</strong> viene eseguita da un oggetto di tipo  <strong>FormulaireAction</strong>. Questo oggetto riceveva i valori del modulo <strong>frmPersonne</strong> in un oggetto di tipo <strong>FormulaireBean</strong>. Ora li riceve in un oggetto di tipo <strong>PersonneDynaForm</strong>. È quindi necessario riscrivere la classe:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">istia.st.struts.personne</span><span class="p">;</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.struts.action.Action</span><span class="p">;</span>
@@ -864,39 +866,39 @@
 <a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">ActionForward</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="n">ActionMapping</span><span class="w"> </span><span class="n">mapping</span><span class="p">,</span><span class="w"> </span><span class="n">ActionForm</span><span class="w"> </span><span class="n">form</span><span class="p">,</span>
 <a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">           </span><span class="n">HttpServletRequest</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">HttpServletResponse</span><span class="w"> </span><span class="n">response</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="p">,</span><span class="n">ServletException</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">     </span><span class="c1">// we have a valid form, otherwise we wouldn&#39;t have got here</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">     </span><span class="c1">// il modulo è valido, altrimenti non saremmo arrivati a questo punto</span>
 <a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">    </span><span class="n">PersonneDynaForm</span><span class="w"> </span><span class="n">formulaire</span><span class="o">=</span><span class="p">(</span><span class="n">PersonneDynaForm</span><span class="p">)</span><span class="n">form</span><span class="p">;</span>
 <a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="na">setAttribute</span><span class="p">(</span><span class="s">&quot;nom&quot;</span><span class="p">,</span><span class="n">formulaire</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">&quot;nom&quot;</span><span class="p">));</span>
 <a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="na">setAttribute</span><span class="p">(</span><span class="s">&quot;age&quot;</span><span class="p">,</span><span class="n">formulaire</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">&quot;age&quot;</span><span class="p">));</span>
 <a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">mapping</span><span class="p">.</span><span class="na">findForward</span><span class="p">(</span><span class="s">&quot;reponse&quot;</span><span class="p">);</span>
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">  </span><span class="p">}</span><span class="c1">//execute</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">  </span><span class="p">}</span><span class="c1">//esegui</span>
 <a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="p">}</span>
 </code></pre></div>
-<p>È necessario tenere presente quanto segue:</p>
+<p>I punti da tenere presenti sono i seguenti:</p>
 <ul>
-  <li>È necessario importare la classe <b>PersonneDynaForm</b>, che contiene i dati del modulo, per accedere alla sua definizione
+  <li>dobbiamo importare la classe <b>PersonneDynaForm </b>che contiene i dati del modulo per poter accedere alla sua definizione
   </li>
-  <li>Il metodo <b>execute </b>recupera i valori dei parametri del modulo utilizzando il metodo<b> [DynaActionForm].get</b>.
+  <li>il metodo <b>execute </b>recupera il valore dei parametri del modulo tramite il metodo <b>[DynaActionForm].get</b>.
   </li>
 </ul>
 
-<p>Rispetto alla classe <strong>FormAction</strong> nell&#x27;applicazione <strong>strutspersonne</strong>, è cambiato solo il modo di accedere ai valori del modulo.</p>
-<h2 id="44-distribuzione-e-test-dellapplicazione-strutspersonne1">4.4. <span style="color: #4f81bd">Distribuzione e test dell&#x27;applicazione strutspersonne1</span></h2>
+<p>Per quanto riguarda la classe <strong>FormulaireAction</strong> dell’applicazione <strong>strutspersonne</strong>, è cambiato solo il modo di accedere ai valori del modulo.</p>
+<h2 id="44-distribuzione-e-test-dellapplicazione-strutspersonne1">4.4. <span style="color: #4f81bd">Distribuzione e test dell’applicazione strutspersonne1</span></h2>
 <h3 id="441-creazione-del-contesto">4.4.1. <span style="color: #4f81bd">Creazione del contesto</span></h3>
-<p>Abbiamo chiamato questa nuova applicazione <strong>strutspersonne1</strong>. Creiamo una nuova definizione nel file <strong>&lt;tomcat&gt;\conf\serveur.xml</strong> per Tomcat 4.x:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="w">    </span><span class="nt">&lt;Context</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/strutspersonne1&quot;</span><span class="w"> </span><span class="na">docBase=</span><span class="s">&quot;e:/data/serge/web/struts/personne1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<p>Abbiamo chiamato <strong>strutspersonne1</strong> questa nuova applicazione. Creiamo una nuova definizione nel file <strong>&lt;tomcat&gt;\conf\serveur.xml</strong> di Tomcat 4.x:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>    &lt;Context path=&quot;/strutspersonne1&quot; docBase=&quot;e:/data/serge/web/struts/personne1&quot; /&gt;
 </code></pre></div>
-<p>Una volta fatto questo, è necessario riavviare Tomcat. È possibile verificare la validità del contesto richiedendo l&#x27;URL:</p>
+<p>Una volta fatto ciò, è necessario riavviare Tomcat. È possibile verificare la validità del contesto richiedendo l’URL:</p>
 <p><strong>http://localhost:8080/strutspersonne1/</strong></p>
-<p><img src="images/10000000000001BF000000FBAC84E5C1.png" width="447" height="251" style="width:11.825cm;height:6.639cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001BF000000FBAC84E5C1.png" /></p>
+<p><img src="images/10000000000001BF000000FBAC84E5C1.png" width="447" height="251" style="width:11.825cm;height:6.641cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001BF000000FBAC84E5C1.png" /></p>
 <h3 id="442-le-viste">4.4.2. <span style="color: #4f81bd">Le viste</span></h3>
-<p>Copiare la cartella <strong>views</strong> dall&#x27;applicazione <strong>strutspersonne</strong> nella cartella dell&#x27;applicazione <strong>strutspersonne1</strong>. Le viste non sono cambiate.</p>
-<p><img src="images/100000000000016400000093AF06E517.png" width="356" height="147" style="width:9.417cm;height:3.888cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000016400000093AF06E517.png" /></p>
-<h3 id="443-compilazione-delle-classi">4.4.3. <span style="color: #4f81bd"><strong><span style="color: #4f81bd">Compilazione delle classi</span></strong></span></h3>
-<p>Abbiamo due classi da creare: <strong>PersonneDynaForm</strong> e <strong>FormulaireAction</strong>, dove la seconda utilizza la prima. Possiamo crearle e compilarle utilizzando un progetto JBuilder:</p>
+<p>Si copierà la cartella <strong>«vues»</strong> dell’applicazione <strong>strutspersonne</strong> nella cartella dell’applicazione <strong>strutspersonne1</strong>. Infatti, le viste non sono cambiate.</p>
+<p><img src="images/100000000000016400000093AF06E517.png" width="356" height="147" style="width:9.417cm;height:3.889cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000016400000093AF06E517.png" /></p>
+<h3 id="443-compilazione-delle-classi">4.4.3. <span style="color: #4f81bd">Compilazione delle classi</span></h3>
+<p>Dobbiamo creare due classi: <strong>PersonneDynaForm</strong> e <strong>FormulaireAction</strong>, dove la seconda utilizza la prima. È possibile crearle e compilarle utilizzando un progetto JBuilder:</p>
 <p><img src="images/10000000000000C400000076AFFB08BF.png" width="196" height="118" style="width:5.186cm;height:3.122cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000C400000076AFFB08BF.png" /></p>
 <h3 id="444-la-cartella-web-inf">4.4.4. <span style="color: #4f81bd">La cartella WEB-INF</span></h3>
-<p>Copia la cartella <strong>WEB-INF</strong> dall&#x27;applicazione <strong>strutspersonne</strong> nella cartella dell&#x27;applicazione <strong>strutspersonne1</strong>. Alcuni file sono stati modificati:</p>
+<p>Copieremo la cartella <strong>WEB-INF</strong> dall’applicazione <strong>strutspersonne</strong> nella cartella dell’applicazione <strong>strutspersonne1</strong>. Alcuni file cambiano:</p>
 <p><img src="images/100000000000014900000077A5BAE4CE.png" width="329" height="119" style="width:8.703cm;height:3.149cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000014900000077A5BAE4CE.png" /></p>
 <p>Il file di configurazione <strong>struts-config.xml</strong> diventa il seguente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot; ?&gt;</span>
@@ -944,10 +946,10 @@
 <a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a><span class="w">    </span><span class="nt">&lt;message-resources</span><span class="w"> </span><span class="na">parameter=</span><span class="s">&quot;ressources.personneressources&quot;</span><span class="nt">/&gt;</span><span class="w">    </span>
 <a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a><span class="nt">&lt;/struts-config&gt;</span>
 </code></pre></div>
-<p>Questo file è identico a quello dell&#x27;applicazione <strong>strutspersonne</strong>, ad eccezione della definizione del modulo dinamico (sezione in riquadro).</p>
-<p>Nella cartella <strong>WEB-INF/classes</strong>, inserire le classi compilate da JBuilder:</p>
+<p>Questo file è identico a quello dell&#x27;applicazione <strong>strutspersonne,</strong> ad eccezione della definizione dinamica del modulo (parte evidenziata).</p>
+<p>Nella cartella <strong>WEB-INF/classes</strong> andranno inserite le classi compilate da JBuilder:</p>
 <p><img src="images/100000000000020500000069F5F8D51F.png" width="517" height="105" style="width:13.677cm;height:2.778cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000020500000069F5F8D51F.png" /></p>
-<p>Nella cartella <strong>WEB-INF\classes\resources</strong>, inserisci il file dei messaggi. Non è cambiato.</p>
+<p>Nella cartella <strong>WEB-INF\classes\ressources</strong>, si inserisce il file dei messaggi. Non è cambiato.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>personne.formulaire.nom.vide=&lt;li&gt;Vous devez indiquer un nom&lt;/li&gt;
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>personne.formulaire.age.vide=&lt;li&gt;Vous devez indiquer un age&lt;/li&gt;
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>personne.formulaire.age.incorrect=&lt;li&gt;L&#39;âge [{0}] est incorrect&lt;/li&gt;
@@ -957,20 +959,20 @@
 <p><img src="images/1000000000000195000000689018085D.png" width="405" height="104" style="width:10.714cm;height:2.752cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000195000000689018085D.png" /></p>
 <h2 id="45-test">4.5. <span style="color: #4f81bd">Test</span></h2>
 <p>Siamo pronti per i test. Di seguito sono riportati alcuni screenshot che il lettore è invitato a riprodurre.</p>
-<p>Richiedi l&#x27;URL <strong>http://localhost:8080/strutspersonne1/formulaire.do</strong>:</p>
-<p><img src="images/10000000000001A5000000FC5BB2788A.png" width="421" height="252" style="width:11.137cm;height:6.666cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A5000000FC5BB2788A.png" /></p>
-<p>Fare clic sul pulsante [Invia] senza compilare i campi:</p>
-<p><img src="images/10000000000001F2000000D65B879ADE.png" width="498" height="214" style="width:13.174cm;height:5.66cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F2000000D65B879ADE.png" /></p>
-<p>Riprova inserendo un valore errato nel campo dell&#x27;età:</p>
-<p><img src="images/10000000000001A600000100626802BF.png" width="422" height="256" style="width:11.164cm;height:6.772cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A600000100626802BF.png" /></p>
-<p>Otteniamo la seguente risposta:</p>
-<p><img src="images/10000000000001F2000000C7D0D592A9.png" width="498" height="199" style="width:13.174cm;height:5.263cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F2000000C7D0D592A9.png" /></p>
-<p>Prova di nuovo, inserendo questa volta i valori corretti:</p>
-<p><img src="images/100000000000019500000102485CE3F3.png" width="405" height="258" style="width:10.714cm;height:6.824cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000019500000102485CE3F3.png" /></p>
-<p>Riceviamo la seguente risposta:</p>
+<p>Si richiede l&#x27;<strong>http://localhost:8080/strutspersonne1/formulaire.do</strong>: URL:</p>
+<p><img src="images/10000000000001A5000000FC5BB2788A.png" width="421" height="252" style="width:11.137cm;height:6.668cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A5000000FC5BB2788A.png" /></p>
+<p>Si utilizza il pulsante [Envoyer] senza compilare i campi:</p>
+<p><img src="images/10000000000001F2000000D65B879ADE.png" width="498" height="214" style="width:13.174cm;height:5.662cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F2000000D65B879ADE.png" /></p>
+<p>Si riprova con un errore nel campo «età»:</p>
+<p><img src="images/10000000000001A600000100626802BF.png" width="422" height="256" style="width:11.164cm;height:6.773cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A600000100626802BF.png" /></p>
+<p>Si ottiene la seguente risposta:</p>
+<p><img src="images/10000000000001F2000000C7D0D592A9.png" width="498" height="199" style="width:13.174cm;height:5.265cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F2000000C7D0D592A9.png" /></p>
+<p>Riproviamo inserendo questa volta i valori corretti:</p>
+<p><img src="images/100000000000019500000102485CE3F3.png" width="405" height="258" style="width:10.714cm;height:6.826cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000019500000102485CE3F3.png" /></p>
+<p>Si ottiene la seguente risposta:</p>
 <p><img src="images/10000000000001F8000000E6A0B8514D.png" width="504" height="230" style="width:13.333cm;height:6.085cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F8000000E6A0B8514D.png" /></p>
 <h2 id="46-conclusione">4.6. <span style="color: #4f81bd">Conclusione</span></h2>
-<p>L&#x27;uso di moduli dinamici semplifica la scrittura delle classi <strong>ActionForm</strong> responsabili della memorizzazione dei valori del modulo. Possiamo portare la gestione dei moduli a un livello superiore. Nell&#x27;applicazione <strong>strutspersonne1</strong>, abbiamo creato una classe <strong>PersonneDynaForm</strong> per convalidare i valori del modulo (nome, età). In pratica, alcune convalide si verificano frequentemente: campo non vuoto, campo che convalida una specifica espressione regolare, campo intero, campo data, ecc. Questo tipo di convalida standard può quindi essere specificato nel file di configurazione <strong>struts-config.html</strong>. Se tutte le convalide da eseguire sono &quot;standard&quot;, non è necessario scrivere una classe per il modulo. Questo è ciò che esamineremo ora.</p>
+<p>L&#x27;uso di moduli dinamici facilita la scrittura di classi del tipo <strong>ActionForm</strong> incaricate di memorizzare i valori dei moduli. È possibile semplificare ulteriormente la gestione dei moduli. Nell&#x27;applicazione <strong>strutspersonne1</strong>, abbiamo creato una classe <strong>PersonneDynaForm</strong> per verificare la validità dei valori (nome, età) del modulo. In pratica, alcune verifiche ricorrono frequentemente: campo non vuoto, campo che verifica una determinata espressione regolare, campo intero, campo data, ... Questo tipo di verifica standard può quindi essere specificato nel file di configurazione <strong>struts-config.html</strong>. Se tutte le verifiche da effettuare sono “standard”, non è più necessario scrivere una classe per il modulo. È proprio ciò che vedremo ora.</p>
 
 
 
